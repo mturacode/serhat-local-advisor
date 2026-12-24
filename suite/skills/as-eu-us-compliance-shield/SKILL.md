@@ -5,24 +5,56 @@ license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:
   suite: serhat-local-advisor
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
-# EU, US & UK Cross-Border Compliance Shield
+# EU, US, UK & Turkey Cross-Border Compliance Shield
 
 > *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
-Pre-flight legal gate for any AI-assisted, influencer, or synthetic campaign running across **Europe, the United States, the United Kingdom, and Turkey**.
+*Runtime: `$WB` below is `python3 scripts/workbench.py`, resolved relative to this skill's directory.*
+
+Pre-flight legal exposure engine for AI-assisted, synthetic-media, influencer, or biometric campaigns launching across **Europe, the United States, the United Kingdom, and Turkey**.
+
+## When to use
+
+- Before approving any campaign using GenAI visuals, avatars, synthetic voices, or client data across `EU`, `US`, `UK`, or `TR`.
+- Checking statutory exposure (**EUR 15M or 3% global turnover** under EU AI Act Art. 50; **4% global turnover** under GDPR; US **FTC Section 5** & **Illinois BIPA** biometric risk).
+- Scanning copy for unsubstantiated superlatives or generic greenwashing claims.
+
+Do NOT use this skill as a substitute for signed outside legal counsel; it is a pre-flight risk gate that catches blockers before spend is committed.
+
+## Workflow
+
+1. **Run the cross-border audit** with `eu-us-ad-audit`:
+   ```bash
+   $WB eu-us-ad-audit --campaign "EMEA-US AI Launch" \
+     --markets EU,US,UK,TR \
+     --annual-turnover-eur 800000000 \
+     --copy-text "Best in Europe and 100% green" \
+     --uses-ai --uses-voice-or-face-clone
+   ```
+2. **Clear every `BLOCKER` finding** (exit code `2`):
+   - Missing EU AI Act Art. 50 visible/audible disclosure + C2PA watermark.
+   - Missing US FTC Section 5 synthetic endorsement disclosure.
+   - Missing written biometric release for voice/face cloning (US BIPA).
+   - Missing GDPR/CCPA consent for training models on personal/client data.
+3. **Copy exact disclosure snippets** from `ready_to_paste_disclosures` (`EU_EN`, `US_FTC`, `TR`) into production specs and re-run until `CROSS_BORDER_CLEARED`.
+
+## Guardrails
+
+- **Hard stop:** Never greenlight launch while `blocker_count > 0` (`COMPLIANCE_BLOCKED`).
+- **Extraterritoriality:** UK-origin campaigns targeting EU audiences still trigger EU AI Act Article 50.
 
 ## Commands
 
 | Command | Purpose |
 |---|---|
-| `eu-us-ad-audit` | Check EU AI Act Art. 50 disclosure/watermarks, US FTC Section 5 synthetic endorsement rules, UK ASA CAP/BCAP misleadingness & GDPR/CCPA training consent |
+| `eu-us-ad-audit` | Multi-jurisdiction blocker/warning scanner, exact EUR penalty exposure, claim redlines & ready-to-paste disclosures |
 
-## Stop rule
+## Output expectation
 
-Never clear a cross-border launch while `eu-us-ad-audit` returns `COMPLIANCE_BLOCKED`.
+`COMPLIANCE_BLOCKED` or `CROSS_BORDER_CLEARED`, exact EUR statutory exposure ceilings, structured `findings[]` (`severity`, `jurisdiction`, `issue`, `exposure`, `fix`), and localized disclosure text.
 
 ## References, Templates & Examples
 

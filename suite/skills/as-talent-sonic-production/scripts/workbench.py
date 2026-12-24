@@ -189,7 +189,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 
-VERSION = "1.1.0"
+VERSION = "2.0.0"
 DEFAULT_STATE_DIR = ".local-workbench"
 MAX_FILE_BYTES = 512 * 1024  # 512 KB cap for scoped local file reads
 MAX_SCAN_FILES = 200
@@ -577,105 +577,259 @@ def cmd_wayfind(args: argparse.Namespace) -> Dict[str, Any]:
 
 
 def cmd_havas_meaningful_audit(args: argparse.Namespace) -> Dict[str, Any]:
-    """Score Meaningful Brands™ equity pillars + Dynamic Adaptability vs 78% apathy baseline."""
-    f = max(0, min(10, args.functional))
-    p = max(0, min(10, args.personal))
-    c = max(0, min(10, args.collective))
-    a = max(0, min(10, args.adaptability))
-    score = round((f * 0.30 + p * 0.25 + c * 0.25 + a * 0.20) * 10, 1)
-    gate = "MEANINGFUL_READY" if score >= 65.0 else "AT_APATHY_RISK"
+    """Deep Meaningful Brands™ equity audit with greenwashing/purpose-washing penalty cap & Converged.AI plan."""
+    f = max(0.0, min(10.0, args.functional))
+    p = max(0.0, min(10.0, args.personal))
+    c_raw = max(0.0, min(10.0, args.collective))
+    a = max(0.0, min(10.0, args.adaptability))
+    claim_text = (args.claim_text or "").strip()
+    fold_claim = _fold(claim_text)
+    proof_count = max(0, int(args.proof_count or 0))
+
+    gw_terms = [
+        "eco-friendly", "100% green", "carbon neutral", "saving the planet", "net zero",
+        "sustainable future", "planet positive", "zero impact", "doga dostu", "surdurulebilir gelecek",
+        "karbon notr", "yesil marka", "dunyayi kurtar",
+    ]
+    gw_hits = [t for t in gw_terms if t in fold_claim]
+    purpose_washing_risk = bool(gw_hits and proof_count < 2)
+    c_eff = min(c_raw, 5.0) if purpose_washing_risk else c_raw
+
+    score = round((f * 0.30 + p * 0.25 + c_eff * 0.25 + a * 0.20) * 10, 1)
+    # Trust resilience band aligned to Meaningful Brands™ benchmark (~+63% trust index for top tier)
+    trust_tier = (
+        "HIGH_MEANINGFUL_TRUST" if score >= 78 else
+        "COMPETITIVE_MEANINGFUL" if score >= 65 else
+        "AT_APATHY_RISK_78PCT"
+    )
+    gate = "MEANINGFUL_READY" if score >= 65.0 and not purpose_washing_risk else "REWORK_MEANINGFUL_GAPS"
+
     gaps = []
-    if f < 6: gaps.append("Functional benefit under-indexed (<6/10) — clarify tangible proof.")
-    if p < 6: gaps.append("Personal benefit weak (<6/10) — sharpen how the brand improves daily life.")
-    if c < 6: gaps.append("Collective benefit low (<6/10) — shift from slogan-purpose to verifiable action.")
-    if a < 6: gaps.append("Dynamic Adaptability weak (<6/10) — build faster feedback loops with Converged.AI.")
+    actions = []
+    if f < 6:
+        gaps.append("Functional equity weak (<6/10): tangible utility is unproven.")
+        actions.append("Add 1 third-party performance benchmark or concrete CX friction removed.")
+    if p < 6:
+        gaps.append("Personal equity weak (<6/10): daily human life delta is unclear.")
+        actions.append("Reframe around saved time, reduced anxiety, or recurring daily ritual.")
+    if purpose_washing_risk:
+        gaps.append(f"PURPOSE-WASHING CAP APPLIED: Unsubstantiated claims ({', '.join(gw_hits)}) with only {proof_count} proof point(s). Collective capped {c_raw} -> {c_eff}.")
+        actions.append("Replace vague green slogans with audited KPIs (scope, baseline year, verifier) OR supply >=2 third-party proofs.")
+    elif c_eff < 6:
+        gaps.append("Collective equity weak (<6/10): low societal/community credibility.")
+        actions.append("Anchor 1 verifiable community or supply-chain action before pitching purpose.")
+    if a < 6:
+        gaps.append("Dynamic Adaptability weak (<6/10): static annual campaign cadence.")
+        actions.append("Connect Converged.AI weekly telemetry loop to iterate creative/media monthly.")
+
     return {
         "status": "PASS" if gate == "MEANINGFUL_READY" else "FAIL",
         "gate": gate,
         "brand": args.brand,
         "meaningful_score": score,
-        "apathy_benchmark_note": "Global Meaningful Brands baseline: ~78% of brands could disappear without consumers caring.",
-        "pillars": {"functional": f, "personal": p, "collective": c, "dynamic_adaptability": a},
+        "trust_tier": trust_tier,
+        "apathy_benchmark_note": "Global Meaningful Brands baseline: ~78% of brands could disappear without consumers caring; top meaningful brands index sharply higher on trust.",
+        "pillars": {
+            "functional_30pct": f,
+            "personal_25pct": p,
+            "collective_25pct_raw": c_raw,
+            "collective_25pct_effective": c_eff,
+            "dynamic_adaptability_20pct": a,
+        },
+        "purpose_washing_risk": purpose_washing_risk,
+        "greenwash_hits": gw_hits,
+        "proof_count": proof_count,
         "gaps": gaps,
-        "converged_pillars_recommended": ["Intelligence", "Design", "Activate", "Measurement"],
+        "next_90_day_actions": actions or ["Proceed to Havas Village One-P&L & Converged.AI activation blueprint."],
+        "converged_pillars_required": ["Intelligence", "Design", "Activate", "Measurement"],
         "dedication": "from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
     }
 
 
 def cmd_havas_village_pnl(args: argparse.Namespace) -> Dict[str, Any]:
-    """Check Havas Village One-P&L discipline integration and Converged.AI coverage."""
+    """Check Havas Village One-P&L discipline integration, silo risk & Converged.AI pillar ownership."""
     discs = sorted({d.strip().title() for d in (args.discipline or []) if d.strip()})
     cv = sorted({c.strip().title() for c in (args.converged_pillar or []) if c.strip()})
-    required_cv = {"Intelligence", "Design", "Activate", "Measurement"}
-    missing_cv = sorted(required_cv - set(cv))
-    integrated = len(discs) >= 3 and not missing_cv
+    required_cv = ["Intelligence", "Design", "Activate", "Measurement"]
+    missing_cv = [p for p in required_cv if p not in cv]
+    silo_conflict = bool(args.separate_pnl_targets)
+    integrated = len(discs) >= 3 and not missing_cv and not silo_conflict
+    risks = []
+    if len(discs) < 3:
+        risks.append(f"Only {len(discs)} discipline(s) active; Havas Village target is >=3 (Creative, Media, CX, PR, Health).")
+    if missing_cv:
+        risks.append(f"Missing Converged.AI pillars: {', '.join(missing_cv)}.")
+    if silo_conflict:
+        risks.append("Separate discipline P&L targets detected — creates fee-cannibalization & fragmented client advice.")
     return {
         "status": "PASS" if integrated else "WARN",
         "gate": "ONE_PNL_INTEGRATED" if integrated else "SILO_RISK",
         "account": args.account,
         "disciplines_active": discs,
-        "discipline_count": len(discs),
         "converged_pillars_active": cv,
         "converged_pillars_missing": missing_cv,
-        "advice": "Full Havas Village One-P&L + Converged.AI alignment confirmed." if integrated else "Add missing disciplines (target >=3: Creative, Media, CX, PR, Health) or missing Converged.AI pillars.",
+        "separate_pnl_targets": silo_conflict,
+        "risks": risks,
+        "operating_blueprint": {
+            "governance": "Single Client Managing Partner + unified One-P&L scorecard",
+            "weekly_ritual": "30-min Village pod sync covering Intelligence -> Design -> Activate -> Measurement",
+            "shared_kpis": ["Net client retention & meaningful lift", "Cross-discipline blended AGI margin", "Time from signal to live asset"],
+        },
         "dedication": "from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
     }
 
 
 def cmd_eu_us_ad_audit(args: argparse.Namespace) -> Dict[str, Any]:
-    """Cross-border compliance audit across EU AI Act Art. 50, US FTC, UK ASA & GDPR/CCPA."""
+    """Cross-border compliance risk engine: EU AI Act Art. 50, US FTC/BIPA, UK ASA, GDPR/CCPA & TR 6502."""
     markets = sorted({m.strip().upper() for m in args.markets.split(",") if m.strip()})
-    issues = []
+    copy_text = (args.copy_text or "").strip()
+    fold_copy = _fold(copy_text)
+    turnover = max(0.0, float(args.annual_turnover_eur or 0.0))
+
+    eu_max_penalty = max(15_000_000.0, round(turnover * 0.03, 0)) if "EU" in markets and turnover > 0 else (15_000_000.0 if "EU" in markets else 0.0)
+    gdpr_max_penalty = max(20_000_000.0, round(turnover * 0.04, 0)) if any(m in markets for m in ["EU", "UK"]) and turnover > 0 else (20_000_000.0 if any(m in markets for m in ["EU", "UK"]) else 0.0)
+
+    findings: List[Dict[str, str]] = []
     if args.uses_ai and "EU" in markets and not args.ai_disclosed:
-        issues.append("BLOCKER [EU AI Act Art. 50]: Synthetic/AI media targeting EU requires visible/audible disclosure & machine-readable watermark (up to EUR 15M / 3% global turnover).")
+        findings.append({
+            "severity": "BLOCKER",
+            "jurisdiction": "EU AI Act Art. 50",
+            "issue": "Synthetic/AI media targeting EU lacks visible/audible disclosure & C2PA/machine-readable watermark.",
+            "exposure": f"Up to EUR {int(eu_max_penalty):,} (EUR 15M or 3% global turnover).",
+            "fix": "Add clear on-screen/audio disclosure on first exposure and verify provider C2PA provenance metadata.",
+        })
     if args.uses_ai and "US" in markets and not args.ai_disclosed:
-        issues.append("BLOCKER [US FTC Section 5 / Endorsement Guides]: AI avatars, virtual influencers or synthetic endorsements require clear and conspicuous disclosure.")
-    if args.uses_ai and "UK" in markets and not args.human_reviewed:
-        issues.append("WARN [UK ASA CAP/BCAP]: Synthetic claims must be human-reviewed against misleadingness rules.")
+        findings.append({
+            "severity": "BLOCKER",
+            "jurisdiction": "US FTC Section 5 / Endorsement Guides",
+            "issue": "AI avatars, virtual influencers or synthetic voice-overs require clear and conspicuous disclosure.",
+            "exposure": "Federal injunction, civil penalties & consumer restitution orders.",
+            "fix": "Display unambiguous 'Created with AI' / 'Synthetic voice' notice adjacent to the endorsement.",
+        })
+    if args.uses_voice_or_face_clone and "US" in markets and not args.consent_verified:
+        findings.append({
+            "severity": "BLOCKER",
+            "jurisdiction": "US Biometric Privacy (e.g., IL BIPA)",
+            "issue": "Voice/likeness cloning without explicit written biometric release & retention schedule.",
+            "exposure": "Statutory damages per violation + class-action exposure.",
+            "fix": "Execute written talent biometric release specifying territory, duration, revocation & deletion date.",
+        })
     if args.uses_client_data_for_training and not args.consent_verified:
-        issues.append("BLOCKER [GDPR/CCPA]: Training models on EU/US personal or client data without explicit verified consent is prohibited.")
-    if args.uses_ai and not args.ai_disclosed and "TR" in markets:
-        issues.append("WARN [TR 6502 / Reklam Kurulu]: Synthetic visuals must not mislead Turkish consumers on real product outcomes.")
-    blockers = [i for i in issues if i.startswith("BLOCKER")]
+        findings.append({
+            "severity": "BLOCKER",
+            "jurisdiction": "GDPR / CCPA",
+            "issue": "Training external AI models on EU/UK/US personal or client data without explicit verified consent.",
+            "exposure": f"Up to EUR {int(gdpr_max_penalty):,} (GDPR max 4% global turnover).",
+            "fix": "Enable zero-retention enterprise API/contractual opt-out or collect verifiable opt-in consent.",
+        })
+    if args.uses_ai and "UK" in markets and not args.human_reviewed:
+        findings.append({
+            "severity": "WARN",
+            "jurisdiction": "UK ASA CAP / BCAP",
+            "issue": "Synthetic product visuals/claims have not passed human misleadingness review.",
+            "exposure": "ASA ad ban & public ruling.",
+            "fix": "Document named human reviewer sign-off comparing visuals against real product output.",
+        })
+
+    # Claim-by-claim risky copy scan
+    superlatives = ["#1", "number one", "best in europe", "guaranteed", "100% safe", "avrupanin 1 numarali", "en iyi", "en ucuz", "kesin sonuc"]
+    green_claims = ["carbon neutral", "100% green", "eco-friendly", "zero emissions", "karbon notr", "doga dostu"]
+    superlative_hits = [s for s in superlatives if s in fold_copy]
+    green_hits = [g for g in green_claims if g in fold_copy]
+    if superlative_hits:
+        findings.append({
+            "severity": "WARN",
+            "jurisdiction": "EU/UK/US/TR Substantiation",
+            "issue": f"Unsubstantiated absolute/superlative claim(s): {', '.join(superlative_hits)}.",
+            "exposure": "Competitor challenge, ASA ban, FTC demand letter, or TR 6502 administrative fine.",
+            "fix": "Attach dated independent study citation or soften to defensible comparative wording.",
+        })
+    if green_hits and ("EU" in markets or "UK" in markets):
+        findings.append({
+            "severity": "WARN",
+            "jurisdiction": "EU Empowering Consumers / UK Green Claims",
+            "issue": f"Generic environmental claim(s): {', '.join(green_hits)}.",
+            "exposure": "Mandatory withdrawal & greenwashing enforcement.",
+            "fix": "Specify exact lifecycle scope, baseline year, reduction % and third-party verifier.",
+        })
+
+    blockers = [f for f in findings if f["severity"] == "BLOCKER"]
+    disclosures = {
+        "EU_EN": "Contains AI-generated or synthetically altered media. Verified before release.",
+        "US_FTC": "Disclosure: This endorsement/visual includes AI-generated elements.",
+        "TR": "Bu içerikte yapay zekâ destekli görsel/ses unsurları kullanılmıştır.",
+    }
     return {
         "status": "FAIL" if blockers else "PASS",
         "gate": "COMPLIANCE_BLOCKED" if blockers else "CROSS_BORDER_CLEARED",
         "campaign": args.campaign,
         "markets": markets,
-        "uses_ai": args.uses_ai,
-        "ai_disclosed": args.ai_disclosed,
-        "human_reviewed": args.human_reviewed,
         "blocker_count": len(blockers),
-        "issues": issues,
+        "warning_count": len(findings) - len(blockers),
+        "max_eu_ai_act_exposure_eur": eu_max_penalty,
+        "max_gdpr_exposure_eur": gdpr_max_penalty,
+        "findings": findings,
+        "ready_to_paste_disclosures": disclosures,
         "dedication": "from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
     }
 
 
 def cmd_cx_hub_margin_check(args: argparse.Namespace) -> Dict[str, Any]:
-    """Evaluate HAVAS CX Global Delivery near-shore TR->EU/US economics."""
-    bill = args.bill_rate_eur
-    cost = args.delivery_cost_eur
+    """Deep HAVAS CX Global Delivery P&L simulator: FX stress tests, break-even utilization & onshore savings."""
+    bill = float(args.bill_rate_eur)
+    cost = float(args.delivery_cost_eur)
+    team = max(1, int(args.team_size or 1))
+    hours_yr = max(100, int(args.annual_billable_hours_per_fte or 1600))
+    default_onshore = {"EU": 145.0, "UK": 155.0, "US": 165.0, "GLOBAL": 150.0}[args.region]
+    onshore = float(args.onshore_rate_eur or default_onshore)
+
     margin_pct = round(((bill - cost) / bill) * 100, 1) if bill > 0 else 0.0
+    annual_rev = round(bill * team * hours_yr * (args.utilization_pct / 100.0), 0)
+    annual_cost = round(cost * team * hours_yr, 0)
+    annual_gp = round(annual_rev - annual_cost, 0)
+    client_onshore_savings = round((onshore - bill) * team * hours_yr * (args.utilization_pct / 100.0), 0)
+    break_even_util = round((cost / bill) * 100, 1) if bill > 0 else 100.0
+
+    # FX / local wage inflation stress test against fixed EUR/USD rate card
+    stress_matrix = []
+    for shock in [0, 15, 25, 40]:
+        shocked_cost = cost * (1.0 + shock / 100.0)
+        shocked_margin = round(((bill - shocked_cost) / bill) * 100, 1) if bill > 0 else 0.0
+        stress_matrix.append({
+            "local_cost_shock_pct": f"+{shock}%",
+            "stressed_cost_eur_hr": round(shocked_cost, 2),
+            "gross_margin_pct": shocked_margin,
+            "healthy_above_35pct": shocked_margin >= 35.0,
+        })
+
     flags = []
     if margin_pct < 35.0:
         flags.append(f"Gross margin {margin_pct}% is below 35% global delivery floor.")
     if args.overlap_hours < 3.0:
-        flags.append(f"Timezone overlap ({args.overlap_hours}h) is below 3h recommended minimum for {args.region} pods.")
+        flags.append(f"Timezone overlap ({args.overlap_hours}h) below 3h minimum for {args.region} pods.")
     if args.utilization_pct < 70.0:
-        flags.append(f"Utilization ({args.utilization_pct}%) trails 75% healthy benchmark.")
+        flags.append(f"Utilization ({args.utilization_pct}%) trails 75% benchmark.")
     elif args.utilization_pct > 88.0:
         flags.append(f"Utilization ({args.utilization_pct}%) signals burnout/attrition risk.")
+    if stress_matrix[2]["gross_margin_pct"] < 35.0:
+        flags.append("At +25% TRY wage/FX shock, gross margin drops under 35% — add quarterly FX indexation clause.")
+
     gate = "HUB_MARGIN_HEALTHY" if not flags else "HUB_REVIEW_REQUIRED"
     return {
         "status": "PASS" if not flags else "WARN",
         "gate": gate,
         "client": args.client,
         "region": args.region,
+        "team_size_fte": team,
         "bill_rate_eur": bill,
         "delivery_cost_eur": cost,
+        "onshore_benchmark_eur": onshore,
         "gross_margin_pct": margin_pct,
-        "overlap_hours": args.overlap_hours,
-        "utilization_pct": args.utilization_pct,
+        "break_even_utilization_pct": break_even_util,
+        "annual_revenue_eur": annual_rev,
+        "annual_gross_profit_eur": annual_gp,
+        "client_annual_savings_vs_onshore_eur": client_onshore_savings,
+        "fx_wage_stress_test": stress_matrix,
         "flags": flags,
         "dedication": "from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
     }
@@ -708,7 +862,7 @@ def cmd_prosumer_shift_scan(args: argparse.Namespace) -> Dict[str, Any]:
 
 
 def cmd_thought_post_lint(args: argparse.Namespace) -> Dict[str, Any]:
-    """Lint LinkedIn / newsletter / social drafts for 210-char hook fold, AI-slop, citations & GEO citability."""
+    """Executive editorial audit: argument rigor, 210-char hook, engagement-bait, AI-slop & GEO JSON-LD."""
     text = (args.text or "").strip()
     fold = _fold(text)
     slop_terms = [
@@ -716,47 +870,72 @@ def cmd_thought_post_lint(args: argparse.Namespace) -> Dict[str, Any]:
         "synergy", "leverage", "delve", "devrim niteliginde", "ezber bozan", "cigir acan",
         "essiz", "sinir tanimayan",
     ]
+    bait_terms = ["agree?", "thoughts?", "drop a comment", "comment below", "katiliyor musunuz", "sizce?", "like if you"]
     slop_hits = [t for t in slop_terms if t in fold]
+    bait_hits = [t for t in bait_terms if t in fold]
+
     hook = text[:210]
-    has_hook_tension = any(ch in hook for ch in ["?", ":", "—", "!", "%"]) or len(hook.split()) >= 8
+    has_hook_tension = any(ch in hook for ch in ["?", ":", "—", "!", "%"]) or len(hook.split()) >= 10
     has_number = bool(re.search(r"\d+\s*(%|m|b|k|eur|usd|tl|x|yil|ay|saat)?", fold))
-    has_source_hint = any(k in fold for k in ["http", "source", "kaynak", "study", "arastirma", "report", "rapor", "harvard", "havas", "ftc", "eu ai act", "yougov"])
+    has_source_hint = any(k in fold for k in ["http", "source", "kaynak", "study", "arastirma", "report", "rapor", "harvard", "havas", "ftc", "eu ai act", "yougov", "intellect"])
+    has_counterpoint = any(k in fold for k in ["however", "but ", "yet ", "not ", "unless", "ancak", "fakat", "degil", "oysa", "buna karsin"])
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     long_paras = [i + 1 for i, p in enumerate(paragraphs) if len(p.split()) > 65]
+
+    rigor = {
+        "hook_tension_210": has_hook_tension,
+        "numeric_evidence": has_number,
+        "named_source_anchor": has_source_hint,
+        "counterclaim_nuance": has_counterpoint,
+        "scannable_pacing": not long_paras,
+    }
     score = 100
     issues = []
     if not has_hook_tension:
-        score -= 20
-        issues.append("Weak hook in first 210 chars (before LinkedIn 'see more' fold).")
+        score -= 20; issues.append("Weak hook in first 210 chars (before LinkedIn 'see more' fold).")
     if slop_hits:
-        score -= min(30, 10 * len(slop_hits))
-        issues.append(f"AI-slop / cliché terms detected: {', '.join(slop_hits)}.")
+        score -= min(30, 10 * len(slop_hits)); issues.append(f"AI-slop / cliché terms: {', '.join(slop_hits)}.")
+    if bait_hits:
+        score -= 10; issues.append(f"Low-status engagement bait detected: {', '.join(bait_hits)}.")
     if not has_number:
-        score -= 15
-        issues.append("No concrete stat/number anchor for authority & GEO citability.")
+        score -= 15; issues.append("Missing concrete numeric stat anchor (hurts executive authority & GEO citations).")
     if not has_source_hint:
-        score -= 15
-        issues.append("No source/study citation hint — AI answer engines prefer grounded claims.")
+        score -= 15; issues.append("Missing primary source/study anchor.")
+    if not has_counterpoint:
+        score -= 10; issues.append("No counterclaim/nuance marker ('however / yet / ancak / değil') — reads like one-sided advocacy.")
     if long_paras:
-        score -= 10
-        issues.append(f"Wall-of-text paragraphs detected: {long_paras} (>65 words).")
+        score -= 10; issues.append(f"Wall-of-text paragraphs: {long_paras} (>65 words).")
+
     score = max(0, score)
-    gate = "READY_TO_PUBLISH" if score >= 75 and not slop_hits else "REVISE_DRAFT"
+    gate = "READY_TO_PUBLISH" if score >= 75 and not slop_hits and not bait_hits else "REVISE_DRAFT"
+    first_sentence = re.split(r"(?<=[.!?])\s+", text)[0] if text else ""
+    json_ld_faq = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": f"What is the core takeaway on {args.topic or 'this leadership thesis'}?",
+            "acceptedAnswer": {"@type": "Answer", "text": first_sentence[:260]},
+        }],
+    }
     return {
         "status": "PASS" if gate == "READY_TO_PUBLISH" else "WARN",
         "gate": gate,
         "authority_score": score,
+        "rigor_checks": rigor,
         "char_count": len(text),
         "hook_preview_210": hook,
         "slop_hits": slop_hits,
+        "engagement_bait_hits": bait_hits,
         "geo_citable": has_number and has_source_hint,
+        "geo_faq_jsonld": json_ld_faq,
         "issues": issues,
         "dedication": "from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
     }
 
 
 def cmd_newsletter_repurpose(args: argparse.Namespace) -> Dict[str, Any]:
-    """Turn 1 essay/thesis into a 4-channel pack: LinkedIn + Newsletter A/B + GEO block + Social thread."""
+    """Turn 1 essay/thesis into a 4-channel pack: LinkedIn + Newsletter A/B + GEO JSON-LD + Social thread."""
     topic = args.topic.strip()
     thesis = args.thesis.strip()
     audience = args.audience.strip()
@@ -772,8 +951,9 @@ def cmd_newsletter_repurpose(args: argparse.Namespace) -> Dict[str, Any]:
                 "structure": [
                     "1) Hook (<=210 chars): sharp contrarian claim or question",
                     f"2) Evidence anchor: {proof}",
-                    "3) 3 scannable implications (1 line each)",
-                    "4) Closing question inviting peers to challenge the thesis",
+                    "3) Counterclaim / nuance line (what could prove this wrong?)",
+                    "4) 3 scannable implications (1 line each)",
+                    "5) Substantive peer question (no 'agree?' bait)",
                 ],
             },
             "newsletter_edition": {
@@ -786,6 +966,15 @@ def cmd_newsletter_repurpose(args: argparse.Namespace) -> Dict[str, Any]:
                 "definition": f"{topic} — {thesis}",
                 "evidence_slot": proof,
                 "faq_pair": f"Q: Why does {topic} matter for {audience}? A: {thesis}",
+                "schema_jsonld": {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [{
+                        "@type": "Question",
+                        "name": f"Why does {topic} matter for {audience}?",
+                        "acceptedAnswer": {"@type": "Answer", "text": f"{thesis} Evidence: {proof}"},
+                    }],
+                },
             },
             "social_thread": [
                 f"1/ {thesis}",
@@ -14392,35 +14581,44 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--prompt", required=True, help="The raw user message (TR or EN, messy ok)")
     p.set_defaults(func=cmd_prompt_fix)
 
-    p = sub.add_parser("havas-meaningful-audit", help="Score Meaningful Brands equity pillars & Dynamic Adaptability vs 78% apathy baseline")
+    p = sub.add_parser("havas-meaningful-audit", help="Deep Meaningful Brands equity audit with greenwashing/purpose-washing cap")
     p.add_argument("--brand", required=True)
     p.add_argument("--functional", type=float, default=7.0)
     p.add_argument("--personal", type=float, default=7.0)
     p.add_argument("--collective", type=float, default=6.0)
     p.add_argument("--adaptability", type=float, default=7.0)
+    p.add_argument("--claim-text", default="", dest="claim_text")
+    p.add_argument("--proof-count", type=int, default=2, dest="proof_count")
     p.set_defaults(func=cmd_havas_meaningful_audit)
 
-    p = sub.add_parser("havas-village-pnl", help="Check Havas Village One-P&L discipline integration and Converged.AI pillar coverage")
+    p = sub.add_parser("havas-village-pnl", help="Check Havas Village One-P&L integration, silo conflicts & Converged.AI coverage")
     p.add_argument("--account", required=True)
-    p.add_argument("--discipline", action="append", help="Active discipline (Creative, Media, CX, PR, Health)")
-    p.add_argument("--converged-pillar", action="append", dest="converged_pillar", help="Converged.AI pillar (Intelligence, Design, Activate, Measurement)")
+    p.add_argument("--discipline", action="append")
+    p.add_argument("--converged-pillar", action="append", dest="converged_pillar")
+    p.add_argument("--separate-pnl-targets", action="store_true", dest="separate_pnl_targets")
     p.set_defaults(func=cmd_havas_village_pnl)
 
-    p = sub.add_parser("eu-us-ad-audit", help="Cross-border compliance audit across EU AI Act Art. 50, US FTC, UK ASA & GDPR/CCPA")
+    p = sub.add_parser("eu-us-ad-audit", help="Cross-border compliance risk engine: EU AI Act Art. 50, US FTC/BIPA, UK ASA, GDPR/CCPA & TR 6502")
     p.add_argument("--campaign", required=True)
     p.add_argument("--markets", default="EU,US,UK,TR")
+    p.add_argument("--copy-text", default="", dest="copy_text")
+    p.add_argument("--annual-turnover-eur", type=float, default=0.0, dest="annual_turnover_eur")
     p.add_argument("--uses-ai", action="store_true", dest="uses_ai")
     p.add_argument("--ai-disclosed", action="store_true", dest="ai_disclosed")
     p.add_argument("--human-reviewed", action="store_true", dest="human_reviewed")
+    p.add_argument("--uses-voice-or-face-clone", action="store_true", dest="uses_voice_or_face_clone")
     p.add_argument("--uses-client-data-for-training", action="store_true", dest="uses_client_data_for_training")
     p.add_argument("--consent-verified", action="store_true", dest="consent_verified")
     p.set_defaults(func=cmd_eu_us_ad_audit)
 
-    p = sub.add_parser("cx-hub-margin-check", help="Evaluate HAVAS CX Global Delivery near-shore TR->EU/US margin, overlap & utilization")
+    p = sub.add_parser("cx-hub-margin-check", help="Deep HAVAS CX Global Delivery P&L simulator: FX stress tests, break-even utilization & onshore savings")
     p.add_argument("--client", required=True)
     p.add_argument("--region", choices=["EU", "US", "UK", "GLOBAL"], default="EU")
+    p.add_argument("--team-size", type=int, default=10, dest="team_size")
     p.add_argument("--bill-rate-eur", type=float, required=True, dest="bill_rate_eur")
     p.add_argument("--delivery-cost-eur", type=float, required=True, dest="delivery_cost_eur")
+    p.add_argument("--onshore-rate-eur", type=float, default=0.0, dest="onshore_rate_eur")
+    p.add_argument("--annual-billable-hours-per-fte", type=int, default=1600, dest="annual_billable_hours_per_fte")
     p.add_argument("--overlap-hours", type=float, default=5.0, dest="overlap_hours")
     p.add_argument("--utilization-pct", type=float, default=76.0, dest="utilization_pct")
     p.set_defaults(func=cmd_cx_hub_margin_check)
@@ -14432,11 +14630,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--mainstream-score", type=float, required=True, dest="mainstream_score")
     p.set_defaults(func=cmd_prosumer_shift_scan)
 
-    p = sub.add_parser("thought-post-lint", help="Lint LinkedIn/newsletter/social drafts for 210-char hook fold, AI-slop, citations & GEO citability")
+    p = sub.add_parser("thought-post-lint", help="Executive editorial audit: rigor, 210-char hook, engagement-bait, AI-slop & GEO JSON-LD")
     p.add_argument("--text", required=True)
+    p.add_argument("--topic", default="")
     p.set_defaults(func=cmd_thought_post_lint)
 
-    p = sub.add_parser("newsletter-repurpose", help="Repurpose 1 essay/thesis into LinkedIn + Newsletter A/B + GEO block + Social thread")
+    p = sub.add_parser("newsletter-repurpose", help="Repurpose 1 essay/thesis into LinkedIn + Newsletter A/B + GEO JSON-LD + Social thread")
     p.add_argument("--topic", required=True)
     p.add_argument("--thesis", required=True)
     p.add_argument("--audience", default="CMOs, founders & agency leaders")

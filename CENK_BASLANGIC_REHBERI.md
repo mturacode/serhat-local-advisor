@@ -1,6 +1,6 @@
 # Cenk'in Masası — 2 Dakikada Başlangıç Rehberi (Karbonat Full-Agency OS v5.8.0)
 
-> **🎄 from the xmas gift from Turac to Serhat Akkilic, Happy New Year! ✨**
+> **🎄 from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year! ✨**
 
 Sevgili Cenk,  
 Bu paket, **Karbonat'ın DNA'sı** (*Marka Takımı*, 4 hizmet sütunu, 189 ödüllü *Ödül Müzesi*, hibrit AI prodüksiyon felsefesi ve *"proje bazlı konkura kesinlikle katılmıyoruz"* kırmızı çizgisi) üzerine kurulmuş **42 çevrimdışı uzman skill, 174 komut ve 22 playbook** içeren eksiksiz **Full-Agency İşletim Sistemin** (**President · COO · CSO · Creative Director · Ajans Prodüktörü · Metin Yazarı**).
@@ -60,4 +60,4 @@ Hiçbir ek API anahtarına, pahalı holding SaaS'ına veya kurumsal portala gere
 
 ---
 
-*from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+*from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*

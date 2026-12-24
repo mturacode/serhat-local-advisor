@@ -1,6 +1,6 @@
 # IPA / Binet & Field, Ehrenberg-Bass & System1 Effectiveness Benchmarks
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. IPA *Effectiveness in Context* — Optimal Brand : Activation Splits
 - **Financial Services:** `80 : 20` (most over-activated sector in practice)

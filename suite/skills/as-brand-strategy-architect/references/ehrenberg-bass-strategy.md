@@ -1,6 +1,6 @@
 # Ehrenberg-Bass Brand Science × Karbonat 4-Pillar Strategy Reference
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. Category Entry Points (CEPs — Mental Availability)
 Buyers rarely recall a brand out of thin air; they retrieve brands through **buying situations** (`when`, `where`, `why`, `with-whom`):

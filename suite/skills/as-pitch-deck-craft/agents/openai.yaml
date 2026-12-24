@@ -1,5 +1,5 @@
 interface:
   display_name: "Pitch Deck Craft"
-  short_description: "Claude Desktop pitch deck & client-doc craft: assertion slides, brand-creative anti-AI-slop rules, wall-of-text guard & ruthless Visual QA loop — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+  short_description: "Claude Desktop pitch deck & client-doc craft: assertion slides, brand-creative anti-AI-slop rules, wall-of-text guard & ruthless Visual QA loop — from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!"
 policy:
   allow_implicit_invocation: true

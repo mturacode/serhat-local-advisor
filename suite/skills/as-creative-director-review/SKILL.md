@@ -1,6 +1,6 @@
 ---
 name: as-creative-director-review
-description: Use for creative director review, logo swap, hybrid/full AI ad, RÖK check, kreatif direktör, reklam filmi. 6-axis scoring, AI tier & RÖK gate; from the xmas gift from Turac to Serhat Akkilic, Happy New Year!
+description: Use for creative director review, logo swap, hybrid/full AI ad, RÖK check, kreatif direktör, reklam filmi. 6-axis scoring, AI tier & RÖK gate; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
 license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # Creative Director Review (Craft, AI/Hybrid Production & RÖK Gate)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 *Runtime: `$WB` below is `python3 scripts/workbench.py` (Windows without `python3`: `py -3 scripts/workbench.py`), resolved relative to this skill's own directory.*
 

@@ -10,7 +10,7 @@ metadata:
 
 # Knowledge Capture
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 *Runtime: `$WB` below is `python3 scripts/workbench.py` (Windows without `python3`: `py -3 scripts/workbench.py`), resolved relative to this skill's own directory — an `install.py` install records the same path in the host's rules file (CLAUDE.md / AGENTS.md), and a plugin install carries this copy with it.*
 

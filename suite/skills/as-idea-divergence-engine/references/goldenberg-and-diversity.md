@@ -1,6 +1,6 @@
 # Goldenberg 6/16 Ad Templates, Koestler Bisociation & Anti-Mode-Collapse Science
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. Goldenberg, Mazursky & Solomon (*Marketing Science*, 1999)
 In 200 award-winning ads vs. non-award controls, **89%** of winners mapped onto **6 structural templates (16 sub-versions)** vs. only **2.5%** of non-award ads:

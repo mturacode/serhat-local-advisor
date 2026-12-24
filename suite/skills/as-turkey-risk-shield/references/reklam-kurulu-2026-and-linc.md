@@ -1,6 +1,6 @@
 # 1 August 2026 Reklam Kurulu Overhaul & Turkish Social Media "Linç" Playbook
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. 1 August 2026 Statutory Overhaul (Resmî Gazete 1 Jul 2026 No. 33297)
 Over **249M TL** fined in Jan–Sept 2026 (242.23M TL in 2025). Exact 2026 penalty bands (`6502 Madde 77/12`, +25.49% YDO):

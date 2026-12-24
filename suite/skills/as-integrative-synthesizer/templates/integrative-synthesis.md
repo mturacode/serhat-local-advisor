@@ -1,7 +1,7 @@
 <!-- Purpose: Integrative A + B -> Verified Hybrid C synthesis blueprint -->
 # Integrative Strategy & Concept Synthesis
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 - **Parent A:** ...
 - **Parent B:** ...

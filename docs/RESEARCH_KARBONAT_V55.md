@@ -1,6 +1,6 @@
 # Primary-Source Research Rounds 1 & 2: Turkey 2026 Ad Reality, IPA/System1 Effectiveness & AI-Era Agency Pricing (`v5.4.0 → v5.5.0`)
 
-> **from the xmas gift from Turac to Serhat Akkilic, Happy New Year!**
+> **from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!**
 
 ---
 

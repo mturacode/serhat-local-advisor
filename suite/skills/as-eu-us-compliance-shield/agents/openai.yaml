@@ -1,5 +1,5 @@
 interface:
   display_name: "EU/US Compliance Shield"
-  short_description: "EU AI Act Art. 50 (€15M/3%), US FTC Endorsement Guides, UK ASA CAP & GDPR/CCPA campaign compliance gate — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+  short_description: "EU AI Act Art. 50 (€15M/3%), US FTC Endorsement Guides, UK ASA CAP & GDPR/CCPA campaign compliance gate — from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!"
 policy:
   allow_implicit_invocation: true

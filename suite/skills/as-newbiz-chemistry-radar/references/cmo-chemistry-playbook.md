@@ -1,6 +1,6 @@
 # Proactive CMO Chemistry Playbook & Karbonat Proof-Point System
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. Why Chemistry Beats 6-Agency Unpaid RFPs
 Waiting for procurement-led tenders commoditizes independent agencies into price tables. High-margin retainers are won when the Agency President & Head of Strategy walks into a 30-minute CMO chemistry meeting with:

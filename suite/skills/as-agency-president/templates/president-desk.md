@@ -1,6 +1,6 @@
 # Karbonat President's Desk — Executive Brief
 
-*from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+*from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## Pitch Go / No-Go Pipeline
 | ID | Client | Annual Fee | Win % | Exp. ROI | Decision | Flags |

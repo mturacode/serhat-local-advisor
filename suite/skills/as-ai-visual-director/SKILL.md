@@ -1,6 +1,6 @@
 ---
 name: as-ai-visual-director
-description: Use for AI visual direction, image/video prompt, storyboard, character consistency, AI görsel, storyboard hazırla. Code-vs-gen routing, anchors & pixel QA; from the xmas gift from Turac to Serhat Akkilic, Happy New Year!
+description: Use for AI visual direction, image/video prompt, storyboard, character consistency, AI görsel, storyboard hazırla. Code-vs-gen routing, anchors & pixel QA; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # AI Visual & Video Director (Claude Desktop / Karbonat Production Edition)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 *Runtime: `$WB` below is `python3 scripts/workbench.py` (Windows without `python3`: `py -3 scripts/workbench.py`), resolved relative to this skill's own directory.*
 

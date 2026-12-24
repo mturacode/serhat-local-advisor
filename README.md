@@ -1,6 +1,6 @@
 # Serhat Local Advisor — Karbonat Founder, Agency President & Head of Strategy Edition (v5.8.0)
 
-> **🎄 from the xmas gift from Turac to Serhat Akkilic, Happy New Year! ✨**
+> **🎄 from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year! ✨**
 
 A bespoke, zero-vendor, offline cognitive, brand-strategy & creative advisory suite forked from `local-advisor-suite v5.0.0`, tailored for **Dr. Serhat Akkılıç** (Founder, Agency President & **Head of Strategy** at **[Karbonat](https://karbonat.com)**; IAB Türkiye Board Member), and engineered for **Claude Desktop / Cowork**, Claude Code, Codex, ZCode, Cursor, OpenCode, and any `AGENTS.md`-compatible agent.
 
@@ -69,4 +69,4 @@ Full documentation: [suite/README.md](suite/README.md) · Installation guide: [I
 
 ---
 
-*from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+*from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*

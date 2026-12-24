@@ -1,6 +1,6 @@
 # Turkish Verbal Identity, Copy Rhythm & Regulated Claim Discipline
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. Coherence Across Human & AI Retrieval (WARC Cannes Lions 2026)
 Consistency in verbal tone, addressing (`sen` vs. `siz`), and distinctive idioms builds both human processing fluency and clean entity representation in LLM search. Store each client's verbal DNA in `verbal-identity.json` so rotating copywriters never dilute brand voice.

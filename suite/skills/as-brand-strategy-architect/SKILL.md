@@ -1,6 +1,6 @@
 ---
 name: as-brand-strategy-architect
-description: Use for brand architecture, positioning, CEP, DBA, Ehrenberg-Bass, marka stratejisi, marka mimarisi. Maps CEPs, DBAs & 4 pillars; from the xmas gift from Turac to Serhat Akkilic, Happy New Year!
+description: Use for brand architecture, positioning, CEP, DBA, Ehrenberg-Bass, marka stratejisi, marka mimarisi. Maps CEPs, DBAs & 4 pillars; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # Brand Strategy Architect (Head of Strategy Desk — Ehrenberg-Bass × Karbonat)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 *Runtime: `$WB` below is `python3 scripts/workbench.py` (Windows without `python3`: `py -3 scripts/workbench.py`), resolved relative to this skill's own directory.*
 

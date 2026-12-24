@@ -2404,7 +2404,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
         self.assertEqual(code, 2)
         self.assertEqual(tm["state"], "AT_RISK")
         brief = self.ok("agency-brief")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(brief["report"]).read_text(encoding="utf-8"))
         # Karbonat presets & archetypes & playbooks
         p = self.ok("panel-open", "--question", "Should we shoot live-action or hybrid AI-CGI for Q2 launch?",
@@ -2433,7 +2433,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
         vok = self.ok("vis-verify", "--shot-id", sh["shot"]["id"],
                       "--text-accurate", "--anatomy-clean", "--brand-packshot-clean", "--continuity-match")
         self.assertEqual(vok["status"], "PASS")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(vok["report"]).read_text(encoding="utf-8"))
 
         # Pitch deck craft & Visual QA loop
@@ -2507,7 +2507,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
             "--output", str(mag_out),
         )
         self.assertEqual(mag["status"], "OK")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       mag_out.read_text(encoding="utf-8"))
         self.assertEqual(self.ok("editorial-check", "--file", str(mag_out))["status"], "PASS")
 
@@ -2578,7 +2578,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
         self.assertEqual(dq_ok["gate"], "SUBMISSION_READY")
         pk = self.ok("award-pack")
         self.assertEqual(pk["status"], "PASS")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(pk["report"]).read_text(encoding="utf-8"))
 
         # Kristal Elma 60-base & Brandverse cutoffs
@@ -2661,7 +2661,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
                 "--marka-takimi-pitch", "Fixed low-turnover Marka Takimi", "--no-free-spec-boundary", "Zero unpaid scripts")
         door = self.ok("biz-door-opener")
         self.assertEqual(door["gate"], "READY_FOR_CMO_OUTREACH")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(door["report"]).read_text(encoding="utf-8"))
 
         # Playbooks + routing for all 3 new skills
@@ -2710,7 +2710,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
         )
         self.assertEqual(pok["status"], "PASS")
         memo = self.ok("eff-memo")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(memo["report"]).read_text(encoding="utf-8"))
 
         # 3) as-turkey-risk-shield (1 Aug 2026 Reklam Kurulu 6502 fine bands + Linç scan)
@@ -2739,7 +2739,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
         self.ok("tr-linc-scan", "--campaign", "Clean Spot", "--special-day", "none")
         sh = self.ok("tr-shield-report")
         self.assertEqual(sh["status"], "PASS")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(sh["report"]).read_text(encoding="utf-8"))
 
         # 4) as-agency-pricing-architect (AMI 55/25/20 AGI, AI Efficiency Paradox, TÜFE/FX MSA & zero cost-excuse gate)
@@ -2772,7 +2772,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
             "--value-rationale", "Locks guaranteed senior Marka Takimi strategy access and AI-velocity output tiers",
         )
         self.assertEqual(ren["gate"], "READY_FOR_RENEWAL_MEETING")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(ren["report"]).read_text(encoding="utf-8"))
 
         # Playbooks + routing for all 3 new skills
@@ -2847,7 +2847,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
         rk = self.ok("cmp-rank")
         self.assertEqual(rk["parent_a"], "C1")
         self.assertEqual(rk["parent_b"], "C2")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(rk["report"]).read_text(encoding="utf-8"))
 
         # 3) as-integrative-synthesizer (Hidden Gem + Anti-Compromise Circuit Breaker)
@@ -2890,7 +2890,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
         )
         self.assertEqual(gok["proof_check"]["geo_readiness_score"], 100)
         gpb = self.ok("geo-playbook")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(gpb["report"]).read_text(encoding="utf-8"))
 
         # Playbooks + routing for all 4 new skills
@@ -2931,7 +2931,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
         self.assertEqual(tr["counts"]["SUBJECTIVE_BIAS_PUSHBACK"], 3)
         self.assertEqual(tr["counts"]["SCOPE_CREEP_ADDENDUM"], 1)
         self.assertEqual(tr["counts"]["VALID_STRATEGIC_FIX"], 1)
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(tr["report"]).read_text(encoding="utf-8"))
 
         # 3) Peer-Reviewed Consumer Neuroscience & Anti-Pseudoscience Gate (eff-neuro-audit)
@@ -2970,7 +2970,7 @@ class TestKarbonatEdition(WorkbenchTestCase):
         )
         self.assertEqual(cok["status"], "PASS")
         self.assertEqual(cok["crisis_playbook"]["gate"], "SAFE_TO_PUBLISH")
-        self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+        self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
                       Path(cok["crisis_playbook"]["report"]).read_text(encoding="utf-8"))
 
     def test_v58_full_agency_os_coo_contracts_talent_sonic_copy_and_b2b2c_media(self):

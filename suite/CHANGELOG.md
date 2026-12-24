@@ -2,7 +2,7 @@
 
 ## 5.8.0 — Full-Agency OS Complete (President · COO · CSO · CD · Producer · Copywriter) (2026-12-23)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Completes all 3 phases of the Karbonat role-based audit across President, COO, CSO, Creative Director, Agency Producer, and Copywriter desks (**42 skills, 174 subcommands, 22 playbooks**):
 
@@ -17,7 +17,7 @@ Completes all 3 phases of the Karbonat role-based audit across President, COO, C
 
 ## 5.7.0 — Advertising Neuroscience, Local Brand Brain, Revision Triage, Active Crisis Desk & Turkish Gift Guide (2026-12-23)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Fuses peer-reviewed consumer neuroscience (`Venkatraman et al. JMR 2015`, `Silberstein et al. Frontiers 2020`, `Nelson-Field`, `Montoya et al. 2017`, `Norton et al. 2012`, `Brady et al. PNAS 2017`, `Crockett NHB 2017`, `Lieberman et al. 2007`, `Poldrack 2011`, `Cesario et al. 2020`) directly into Karbonat's daily agency workflows (**39 skills, 161 subcommands, 20 playbooks**, keeping context budget clean at `7,737 / 8,000`):
 
@@ -29,7 +29,7 @@ Fuses peer-reviewed consumer neuroscience (`Venkatraman et al. JMR 2015`, `Silbe
 
 ## 5.6.0 — Global Agency Leapfrog: Divergence, Debiased Comparison, A+B→C Synthesis & GEO Share-of-Model™ (2026-12-23)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Built from 4 parallel global research rounds comparing WPP Open, Publicis CoreAI, Omnicom Omni, Dentsu.Connect, Havas Converged.AI, Stagwell Marketing Cloud, Monks.Flow, Rethink, W+K, Mother, Goldenberg & Mazursky (1999), Bradley-Terry/Pugh/Martin & Riel, and Princeton KDD 2024 GEO (**39 skills, 155 subcommands, 20 playbooks**):
 
@@ -41,7 +41,7 @@ Built from 4 parallel global research rounds comparing WPP Open, Publicis CoreAI
 
 ## 5.5.0 — CFO Effectiveness Lab, 1 Aug 2026 Turkey Risk Shield & AI-Era Agency Pricing (2026-12-23)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Built from 2 deep primary-source research rounds covering `karbonat.com`, IAB Türkiye 2025–2026, Resmî Gazete 1 Jul 2026 No. 33297 (effective 1 Aug 2026 Reklam Kurulu overhaul), IPA / Binet & Field, Ehrenberg-Bass, System1 / Orlando Wood, AMI 55/25/20, and Blair Enns (**35 skills, 141 subcommands, 18 playbooks**):
 
@@ -53,7 +53,7 @@ Built from 2 deep primary-source research rounds covering `karbonat.com`, IAB T�
 
 ## 5.4.0 — Head of Strategy, Award Jury Simulator & CMO Chemistry Upgrade (2026-12-23)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Built from primary-source research on `karbonat.com`, Effie Türkiye, Kristal Elma, Felis, Brandverse, Ehrenberg-Bass Marketing Science, and 2024–2026 RÖK / Ticaret Bakanlığı regulations (**32 skills, 130 subcommands, 15 playbooks**):
 
@@ -65,7 +65,7 @@ Built from primary-source research on `karbonat.com`, Effie Türkiye, Kristal El
 
 ## 5.3.0 — Visual Design Studio & Editorial Showcase Upgrade (2026-12-23)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Integrates curated visual-design, infographic, theme-palette, magazine-editorial, microsite-scaffold, and anti-AI-slop pitch-deck patterns into the Claude Desktop / Cowork creative agency suite (**29 skills, 116 subcommands, 12 playbooks**):
 
@@ -75,7 +75,7 @@ Integrates curated visual-design, infographic, theme-palette, magazine-editorial
 
 ## 5.2.0 — Claude Desktop Creative Craft Upgrade (2026-12-23)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Adds two Claude-Desktop / Cowork-ready creative agency skills adapted vendor-neutrally for Karbonat's AI/Hybrid production and pitch-deck workflows (**27 skills, 111 subcommands, 12 playbooks**):
 
@@ -85,7 +85,7 @@ Adds two Claude-Desktop / Cowork-ready creative agency skills adapted vendor-neu
 
 ## 5.1.0 — Karbonat President & Creative Director Edition (2026-12-23)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Bespoke fork of `local-advisor-suite v5.0.0` for **Dr. Serhat Akkılıç** (Agency President & Creative Director / Head of Strategy at **Karbonat**, `karbonat.com`): **25 skills, 103 subcommands, 11 playbooks**.
 

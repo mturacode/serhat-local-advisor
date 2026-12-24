@@ -1,6 +1,6 @@
 # Editorial / Microsite Brief: {{TITLE}}
 
-*from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+*from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 - **Brand**: {{BRAND}} | **Mode**: `{{MODE}}` | **Theme**: `{{THEME}}`
 - **Primary Question / Tagline**: {{TAGLINE}}

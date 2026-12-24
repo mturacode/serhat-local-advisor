@@ -1,7 +1,7 @@
 <!-- Purpose: 1-page proactive CMO Door-Opener & Chemistry Meeting brief -->
 # 1-Page CMO Door-Opener — {{PROSPECT}}
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 - **Target CMO & Commercial Trigger:** ...
 - **Category Sea of Sameness:** ...

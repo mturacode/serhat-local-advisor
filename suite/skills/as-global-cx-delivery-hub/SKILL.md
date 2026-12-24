@@ -10,7 +10,7 @@ metadata:
 
 # Global CX Delivery Hub & Prosumer Radar
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Tailored for **Dr. Serhat Akkılıç**'s **HAVAS CX Global Delivery VP** mandate: manage near-shore **Turkey → Europe / US** pod margins, timezone overlap, and utilization while capturing **Prosumer** (top 15–20% early-adopter) cultural shifts across EU, US, and TR markets.
 

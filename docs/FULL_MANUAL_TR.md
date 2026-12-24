@@ -1,6 +1,6 @@
 # Serhat Local Advisor v5.9.0 — Tam Türkçe Kullanım Kılavuzu (Karbonat Full-Agency OS)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 **42 Uzman Skill · 175 Çevrimdışı CLI Komutu · 22 Uçtan Uca Playbook · 6 Wayfinder Senaryosu · 0 Vendor Kilidi**
 
@@ -362,4 +362,4 @@ python3 suite/workbench.py wayfind --scenario production
 
 ---
 
-*from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+*from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*

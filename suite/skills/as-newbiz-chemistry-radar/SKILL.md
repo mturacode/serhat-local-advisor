@@ -1,6 +1,6 @@
 ---
 name: as-newbiz-chemistry-radar
-description: Use for new business, CMO outreach, chemistry meeting, door opener, sea of sameness, yeni iş geliştirme. Matches 189-award museum & blocks free spec; from the xmas gift from Turac to Serhat Akkilic, Happy New Year!
+description: Use for new business, CMO outreach, chemistry meeting, door opener, sea of sameness, yeni iş geliştirme. Matches 189-award museum & blocks free spec; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # New Business & CMO Chemistry Radar (Karbonat Outbound Engine)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 *Runtime: `$WB` below is `python3 scripts/workbench.py` (Windows without `python3`: `py -3 scripts/workbench.py`), resolved relative to this skill's own directory.*
 

@@ -1,5 +1,5 @@
 interface:
   display_name: "Turkish Copy & Verbal Studio"
-  short_description: "Copywriter desk: persistent verbal-identity.json, OOH 7-word cap, >15% cliché linter & regulated-claim safety pre-filter — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+  short_description: "Copywriter desk: persistent verbal-identity.json, OOH 7-word cap, >15% cliché linter & regulated-claim safety pre-filter — from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!"
 policy:
   allow_implicit_invocation: true

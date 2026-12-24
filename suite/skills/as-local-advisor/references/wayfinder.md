@@ -1,6 +1,6 @@
 # Wayfinder (Yol Bulucu) — Karbonat Full-Agency OS
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 42 uzman skill, 175 deterministik CLI komutu ve 22 playbook içinde yolunu kaybedersen veya nereden başlayacağını bilmiyorsan doğrudan `wayfind` komutunu çalıştır:
 

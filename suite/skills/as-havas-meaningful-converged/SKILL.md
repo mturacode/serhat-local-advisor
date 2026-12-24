@@ -10,7 +10,7 @@ metadata:
 
 # Havas Meaningful Brands & Converged.AI
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Built for **Dr. Serhat Akkılıç** (Country CEO, Havas Creative Group Turkey & HAVAS CX Global Delivery VP). Audit every brand strategy against Havas's **Meaningful Brands™** equity pillars (Functional, Personal, Collective + Dynamic Adaptability vs. the global ~78% brand apathy baseline), **Converged.AI**'s four pillars (*Intelligence · Design · Activate · Measurement*), and **Havas Village One-P&L** integration.
 

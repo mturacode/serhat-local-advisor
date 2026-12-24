@@ -1,7 +1,7 @@
 <!-- Purpose: Multi-stakeholder B2B2C message matrix & cross-media referee brief -->
 # B2B2C Multi-Stakeholder & Media Architecture — {{BRAND}}
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 - **Unified Brand Promise:** ...
 - **COM-B Behavior Barrier:** `capability | opportunity | motivation`

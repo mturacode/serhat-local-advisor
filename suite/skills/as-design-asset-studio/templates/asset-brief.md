@@ -1,6 +1,6 @@
 # Design Asset Brief: {{TITLE}}
 
-*from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+*from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 - **Type**: `{{ASSET_TYPE}}` | **Format**: `{{FORMAT}}` (`{{WIDTH}}x{{HEIGHT}}px`)
 - **Theme**: `{{THEME}}` | **Layout × Style**: `{{LAYOUT}}` × `{{STYLE}}`

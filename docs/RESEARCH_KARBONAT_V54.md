@@ -1,6 +1,6 @@
 # Primary-Source Research: Karbonat (`karbonat.com`) & v5.4.0 Strategy Upgrade
 
-> **from the xmas gift from Turac to Serhat Akkilic, Happy New Year!**
+> **from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!**
 
 **Target:** `serhat-local-advisor` (`v5.3.0 → v5.4.0`) for **Dr. Serhat Akkılıç** (Founder, Agency President & Head of Strategy at **[Karbonat](https://karbonat.com)**; IAB Türkiye Board Member).
 

@@ -1,6 +1,6 @@
 ---
 name: as-stakeholder-media-architect
-description: Use for B2B2C matrix, COM-B barrier, retail media, media plan audit, çok paydaşlı, usta bayi, perakende medya, medya planı denetle; from the xmas gift from Turac to Serhat Akkilic, Happy New Year!
+description: Use for B2B2C matrix, COM-B barrier, retail media, media plan audit, çok paydaşlı, usta bayi, perakende medya, medya planı denetle; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # B2B2C Stakeholder Matrix & Cross-Media Attention Referee
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 *Runtime: `$WB` below is `python3 scripts/workbench.py` (Windows without `python3`: `py -3 scripts/workbench.py`), resolved relative to this skill's own directory.*
 

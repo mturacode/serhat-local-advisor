@@ -1,6 +1,6 @@
 # Peer-Reviewed Advertising Neuroscience & Behavioral Science Research (`v5.6.0 → v5.7.0`)
 
-> **from the xmas gift from Turac to Serhat Akkilic, Happy New Year!**
+> **from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!**
 
 *Evidentiary Standard: Grounded strictly in peer-reviewed journals (`Journal of Marketing Research`, `Journal of Marketing`, `Journal of Consumer Psychology`, `Journal of Advertising Research`, `PNAS`, `Nature Reviews Neuroscience`, `Nature Human Behaviour`, `Neuron`, `Science`, `Science Advances`, `Frontiers in Neuroscience`, `Psychological Science`, `Psychological Bulletin`, `Psychological Review`) and primary labs (Amplified Intelligence, Neuro-Insight, Ehrenberg-Bass). Practitioner heuristics are explicitly distinguished from peer-reviewed constants.*
 

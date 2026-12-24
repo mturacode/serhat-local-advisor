@@ -1,6 +1,6 @@
 # Serhat Local Advisor — Karbonat Founder, Agency President & Head of Strategy Edition (v5.8.0)
 
-> **from the xmas gift from Turac to Serhat Akkilic, Happy New Year!**
+> **from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!**
 
 > **Türkçe:** Bu paket, **Karbonat** Kurucusu, Ajans Başkanı & **Head of Strategy**'si **Dr. Serhat Akkılıç** için özel olarak hazırlanmış; **Claude Desktop / Cowork**, Claude Code, Codex, Cursor, OpenCode ve ZCode'da çalışan eksiksiz Full-Agency OS plugin paketidir: **42 beceri**, 174 komutluk `workbench.py` çalışma zamanı, 22 playbook, sıfır bağımlılıklı test paketi ve 6 host için kurulum aracı. Kurulumdan sonra her şey **çevrimdışı** çalışır. Lisans: **Apache-2.0**.
 

@@ -1,6 +1,6 @@
 # AI Visual & Video Production Bible
 
-*from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+*from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## Canonical Anchors (Identity & Packshot Lock)
 | ID | Name | Kind | Fixed Traits |

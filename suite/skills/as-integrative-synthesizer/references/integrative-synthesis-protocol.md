@@ -1,6 +1,6 @@
 # Integrative Synthesis Protocol (Martin & Riel · Anti-Compromise Circuit Breaker)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. Why Naive Synthesis Fails ("Mushy Compromise")
 Averaging two sharp strategies or campaign ideas strips away both parents' tension, erases their explicit Porter trade-offs, and produces bland corporate wallpaper.

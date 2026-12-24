@@ -1,7 +1,7 @@
 <!-- Purpose: Anti-mode-collapse creative territory morphological box template -->
 # Divergent Creative Territories — {{BRAND}}
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 - **Brief Tension:** ...
 - **Banned Category Clichés:** ...

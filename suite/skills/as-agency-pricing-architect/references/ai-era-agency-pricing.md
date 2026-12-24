@@ -1,6 +1,6 @@
 # AI-Era Independent Agency Pricing & Turkish High-Inflation Retainer Guide
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. The AI Efficiency Paradox (4A's / Forrester / Gartner 2025–2026)
 Nearly 90% of agencies deploy GenAI, yet ~61% treat it as an internal cost center — shrinking top-line revenue whenever AI cuts copy, storyboard, or social production hours by 40%–80%. Decouple price from time by shifting to **Deliverable-Tier**, **AI-Velocity Subscriptions**, or **Outcome-Linked Hybrids**.

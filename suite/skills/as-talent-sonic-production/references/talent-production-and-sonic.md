@@ -1,6 +1,6 @@
 # Talent Congruence, Triple-Bid Production & Sonic Audio Science
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. Celebrity Vampire Effect & Congruence (*Scientific Reports* Feb 2026; *JAMS* 46-Study Meta)
 - *Scientific Reports* (Feb 2026) confirms celebrities frequently overshadow brand attention (**vampire effect**) without outperforming non-celebrities emotionally.

@@ -1,6 +1,6 @@
 # Role-Based Karbonat Audit & Agency OS Expansion (`v5.7.0 → v5.8.0`)
 
-> **from the xmas gift from Turac to Serhat Akkilic, Happy New Year!**
+> **from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!**
 
 Synthesizes the Karbonat portfolio & Ödül Müzesi cross-audit (Nesine, Pizza Lazza, atyarışı.com, Pimapen, SMA, Porçöz, Egepen Deceuninck, Kuzeyboru, Payten, Türkiye Finans, Yerim, Subway) across **President, COO, CSO, Creative Director, Agency Producer, and Copywriter** desks.
 

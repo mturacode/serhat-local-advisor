@@ -1,6 +1,6 @@
 ---
 name: as-turkey-risk-shield
-description: Use for Reklam Kurulu, greenwashing, dark pattern, linç riski, kriz masası, 10 Kasım. 2026 6502 fine & crisis shield; from the xmas gift from Turac to Serhat Akkilic, Happy New Year!
+description: Use for Reklam Kurulu, greenwashing, dark pattern, linç riski, kriz masası, 10 Kasım. 2026 6502 fine & crisis shield; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # Turkey Legal & Cultural Risk Shield (1 Aug 2026 Reklam Kurulu + Social "Linç" Pre-Flight)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 *Runtime: `$WB` below is `python3 scripts/workbench.py` (Windows without `python3`: `py -3 scripts/workbench.py`), resolved relative to this skill's own directory.*
 

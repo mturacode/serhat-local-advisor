@@ -10,7 +10,7 @@ metadata:
 
 # EU, US & UK Cross-Border Compliance Shield
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Pre-flight legal gate for any AI-assisted, influencer, or synthetic campaign running across **Europe, the United States, the United Kingdom, and Turkey**.
 

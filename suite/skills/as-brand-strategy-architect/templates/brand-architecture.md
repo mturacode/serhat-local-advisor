@@ -1,7 +1,7 @@
 <!-- Purpose: Head of Strategy brand architecture blueprint mapping CEPs, DBAs and Karbonat's 4 service pillars -->
 # Brand Strategy Architecture — {{BRAND}}
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. Commercial Ambition & Perception Shift
 ## 2. Category Entry Points (CORE · GROWTH · DEFEND)

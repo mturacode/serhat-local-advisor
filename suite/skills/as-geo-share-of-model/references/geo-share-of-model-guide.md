@@ -1,6 +1,6 @@
 # GEO / AEO & Share-of-Model™ Empirical Playbook (2025–2026)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 ## 1. Princeton KDD 2024 (*GEO: Generative Engine Optimization*, Aggarwal et al.)
 Verified visibility lifts (Position-Adjusted Word Count vs. 19.3 baseline):

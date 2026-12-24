@@ -1,6 +1,6 @@
 # Turkish & International Advertising Award Rubrics (Primary-Source Reference)
 
-> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+> *from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!*
 
 Built from verified primary judging criteria (`effieturkiye.org`, `effie.org`, `kristalelma.org.tr`, `felisodulleri.com`, `brandverseawards.com`) to systematically expand Karbonat's 189-award Ödül Müzesi — especially converting creative winners into **Effie Golds**.
 

@@ -56,7 +56,7 @@ class TestSkillLayer(unittest.TestCase):
                 self.assertIn("description", fm)
                 self.assertLessEqual(len(fm["description"]), 1024)
                 self.assertIn("suite: serhat-local-advisor", text)
-                self.assertIn("from the xmas gift from Turac to Serhat Akkilic, Happy New Year!", text)
+                self.assertIn("from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!", text)
                 self.assertLessEqual(len(text), 100 * 1024)
                 self.assertIn("compatibility:", text)
 

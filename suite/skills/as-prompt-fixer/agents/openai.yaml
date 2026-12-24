@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prompt Fixer"
+  short_description: "Repair messy or scattered prompts: extract intent, close gaps with stated assumptions, corrected brief, one advisor pass, then execute"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Talent, Production & Sonic Studio"
+  short_description: "Celebrity vampire-effect gate, Triple-Bid production normalization, PPM linter & Turkish radio/sonic branding studio — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

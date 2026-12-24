@@ -1,0 +1,5 @@
+interface:
+  display_name: "Strategy & Concept Comparator"
+  short_description: "Debiased side-by-side comparison via position-swapped pairwise tournaments, Bradley-Terry MLE, Pugh Matrix, Wardley & WWHTBT — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

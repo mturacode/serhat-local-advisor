@@ -1,0 +1,5 @@
+interface:
+  display_name: "Editorial Showcase"
+  short_description: "Claude Desktop magazine-quality editorial case studies, brand books & self-contained campaign microsite HTML prototypes — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

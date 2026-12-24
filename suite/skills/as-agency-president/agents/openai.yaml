@@ -1,0 +1,5 @@
+interface:
+  display_name: "Agency President Desk"
+  short_description: "Karbonat President desk: Pitch Go/No-Go ROI gate, retainer burn audit and Marka Takimi protection — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

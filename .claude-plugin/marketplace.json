@@ -1,0 +1,13 @@
+{
+  "name": "serhat-local-advisor",
+  "owner": {
+    "name": "Turac (mturacode)"
+  },
+  "plugins": [
+    {
+      "name": "serhat-local-advisor",
+      "source": "./suite",
+      "description": "42 provider-neutral Full-Agency OS skills (President, COO, CSO, CD, Producer, Copywriter) for Claude Desktop, Cowork & CLI agents tailored for Havas Creative Group Founder, Agency President & Head of Strategy Serhat Akkilic (Talent/Triple-Bid/PPM/Sonic Studio, Turkish Copywriter Desk, B2B2C & Media Referee, COO HHI/QBR/AI Contracts, Goldenberg divergence, Bradley-Terry comparator, A+B->C synthesizer, GEO Share-of-Model, CFO IPA/Neuro lab, 1 Aug 2026 Reklam Kurulu/Linç/Crisis Desk, AI pricing/procurement, Effie/Felis/Kristal/Brandverse jury, Head of Strategy CEP/DBA/Semiotics/Brand Brain, CMO radar, brief/revision triage, CD review, visual director, pitch deck QA, 21x21 studio, editorial showcase, skill evolution) — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+    }
+  ]
+}

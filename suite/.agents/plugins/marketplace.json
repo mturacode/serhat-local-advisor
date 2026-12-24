@@ -1,0 +1,20 @@
+{
+  "name": "serhat-local-advisor",
+  "interface": {
+    "displayName": "Serhat Local Advisor (Karbonat Edition)"
+  },
+  "plugins": [
+    {
+      "name": "serhat-local-advisor",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

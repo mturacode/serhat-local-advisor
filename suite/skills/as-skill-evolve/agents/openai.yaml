@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skill Evolve"
+  short_description: "Specialize routed skills ephemerally to each request without mutating canonical SKILL.md; govern gated 5-slot durable overlays with snapshot rollback"
+policy:
+  allow_implicit_invocation: true

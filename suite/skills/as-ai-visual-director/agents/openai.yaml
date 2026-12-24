@@ -1,0 +1,5 @@
+interface:
+  display_name: "AI Visual Director"
+  short_description: "Claude Desktop vendor-neutral AI visual/video direction: code-vs-gen routing, reference-first real people, canonical anchors & pixel QA — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Integrative Synthesizer"
+  short_description: "A + B -> verified Hybrid Concept C via Martin & Riel Hidden Gem / Double Down / Decomposition + Anti-Compromise Circuit Breaker — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

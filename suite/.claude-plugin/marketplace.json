@@ -1,0 +1,14 @@
+{
+  "name": "serhat-local-advisor",
+  "description": "Serhat Local Advisor (Karbonat Founder, Agency President & Head of Strategy Edition) \u2014 from the xmas gift from Turac to Serhat Akkilic, Happy New Year!",
+  "owner": {
+    "name": "Turac (mturacode)"
+  },
+  "plugins": [
+    {
+      "name": "serhat-local-advisor",
+      "source": "./",
+      "description": "43 provider-neutral skills backed by an offline workbench.py runtime \u2014 from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+    }
+  ]
+}

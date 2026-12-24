@@ -1,0 +1,5 @@
+interface:
+  display_name: "Creative Director Review"
+  short_description: "Karbonat CD gate: 6-axis creative scoring, Full-Shoot vs Hybrid AI-CGI vs Full-AI production matrix and RÖK pre-flight — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

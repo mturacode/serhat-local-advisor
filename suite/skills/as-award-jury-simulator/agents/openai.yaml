@@ -1,0 +1,5 @@
+interface:
+  display_name: "Award Jury Simulator"
+  short_description: "Effie Türkiye, Felis, Kristal Elma & Brandverse jury rubric simulator, blind-form & case-video DQ linter, and 2-min case-film script generator — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

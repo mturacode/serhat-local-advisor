@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill & Improve"
+  short_description: "Relentlessly grill and upgrade raw ideas, topics or strategies via Rumelt kernel, Assumption Map, Frontier Tree, Double Crux and dialectic synthesis"
+policy:
+  allow_implicit_invocation: true

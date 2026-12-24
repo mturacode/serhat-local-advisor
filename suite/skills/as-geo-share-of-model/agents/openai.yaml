@@ -1,0 +1,5 @@
+interface:
+  display_name: "GEO Share-of-Model™ Strategy"
+  short_description: "Multi-engine AI Search Visibility audit (ChatGPT/Answer-Engine/Gemini/Claude) & Princeton KDD 2024 proof-block optimizer — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

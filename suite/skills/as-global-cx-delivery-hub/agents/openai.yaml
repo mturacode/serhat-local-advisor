@@ -1,0 +1,5 @@
+interface:
+  display_name: "Global CX Delivery & Prosumer"
+  short_description: "HAVAS CX Global Delivery TR->EU/US near-shore margin, timezone overlap & Prosumer cultural scanner — from the xmas gift from Turac to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,9 @@
+<!-- Purpose: Client Turkish verbal identity & copywriting guardrail sheet -->
+# Turkish Verbal Identity Sheet — {{BRAND}}
+
+> *from the xmas gift from Turac to Serhat Akkilic, Happy New Year!*
+
+- **Addressing:** `sen | siz`
+- **Tone & Rhythm:** ...
+- **Banned Category Clichés:** ...
+- **Regulated Claim Red Lines:** ...

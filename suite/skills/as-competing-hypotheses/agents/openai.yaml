@@ -1,0 +1,5 @@
+interface:
+  display_name: "Competing Hypotheses"
+  short_description: "CIA ACH disconfirmation matrix: evaluate competing theories by least inconsistent evidence with linchpin diagnosticity sensitivity"
+policy:
+  allow_implicit_invocation: true

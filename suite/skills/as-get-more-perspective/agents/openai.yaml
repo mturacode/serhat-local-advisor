@@ -1,0 +1,5 @@
+interface:
+  display_name: "Get More Perspective"
+  short_description: "Convene an adaptive advisory panel (--preset board|strategy|idea|temporal|hats) with Delphi R2 revisions, blindspot audit and mechanical synthesis"
+policy:
+  allow_implicit_invocation: true

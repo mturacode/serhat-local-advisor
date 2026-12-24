@@ -21,6 +21,8 @@ Tailored for **Dr. Serhat Akkılıç**'s **HAVAS CX Global Delivery VP** mandate
 | `cx-hub-margin-check` | Evaluate near-shore gross margin (floor 35%), timezone overlap (floor 3h) & team utilization (70–88%) |
 | `prosumer-shift-scan` | Compare Prosumer vs mainstream adoption lead across EU, US & TR markets |
 
-## References
+## References, Templates & Examples
 
-- `references/global-cx-prosumer.md` — delivery hub unit economics & Prosumer lead thresholds.
+- `references/global-cx-prosumer.md` — near-shore unit economics & Prosumer lead thresholds.
+- `templates/cx-hub-pod-brief.md` — fillable TR→EU/US delivery pod & FX brief template.
+- `examples/emea-cx-hub-and-prosumer.md` — worked Istanbul→London/Frankfurt CX pod example.

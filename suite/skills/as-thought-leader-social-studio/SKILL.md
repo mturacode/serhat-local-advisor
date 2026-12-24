@@ -21,6 +21,8 @@ Built for **Dr. Serhat Akkılıç**'s essays on AI, posthumanism, digital transf
 | `thought-post-lint` | Check LinkedIn 210-char hook fold, AI-slop clichés, citation anchors, wall-of-text pacing & GEO citability |
 | `newsletter-repurpose` | Turn 1 thesis/essay into a 4-channel pack: LinkedIn post + Newsletter A/B + GEO summary + Social thread |
 
-## References
+## References, Templates & Examples
 
-- `references/executive-social-geo.md` — LinkedIn hook fold, newsletter cadence & GEO citability rules.
+- `references/executive-social-geo.md` — LinkedIn 210-char hook fold, anti-slop list & GEO citability rules.
+- `templates/newsletter-and-social-pack.md` — fillable 4-channel executive publishing pack.
+- `examples/ai-agents-linkedin-pack.md` — worked AI Agents & Meaningful Brands pack example.

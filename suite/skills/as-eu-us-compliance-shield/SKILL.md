@@ -24,6 +24,8 @@ Pre-flight legal gate for any AI-assisted, influencer, or synthetic campaign run
 
 Never clear a cross-border launch while `eu-us-ad-audit` returns `COMPLIANCE_BLOCKED`.
 
-## References
+## References, Templates & Examples
 
-- `references/eu-us-compliance.md` — 2026 EU AI Act, FTC, ASA & GDPR/CCPA summary matrix.
+- `references/eu-us-compliance.md` — 2026 EU AI Act Art. 50, FTC, ASA, GDPR/CCPA & TR 6502 matrix.
+- `templates/cross-border-signoff.md` — pre-launch cross-border asset & rights sign-off sheet.
+- `examples/eu-us-audit-walkthrough.md` — worked blocked vs. cleared EU/US AI influencer example.

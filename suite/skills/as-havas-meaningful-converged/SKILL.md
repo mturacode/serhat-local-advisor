@@ -21,6 +21,8 @@ Built for **Dr. Serhat Akkılıç** (Country CEO, Havas Creative Group Turkey & 
 | `havas-meaningful-audit` | Score Functional/Personal/Collective equity & Dynamic Adaptability vs 78% apathy baseline (`MEANINGFUL_READY` >= 65/100) |
 | `havas-village-pnl` | Verify >=3 active Village disciplines (Creative, Media, CX, PR, Health) and all 4 Converged.AI pillars |
 
-## References
+## References, Templates & Examples
 
-- `references/havas-meaningful-converged.md` — scoring rubric and One-P&L checklist.
+- `references/havas-meaningful-converged.md` — full scoring rubric, Converged.AI pillars & One-P&L gate.
+- `templates/village-one-pnl-brief.md` — fillable account & Converged.AI brief template.
+- `examples/global-auto-meaningful-audit.md` — worked EMEA & TR launch example.

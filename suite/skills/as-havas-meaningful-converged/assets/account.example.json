@@ -1,0 +1,19 @@
+{
+  "brand": "GlobalAuto EMEA",
+  "pillars": { "functional": 8, "personal": 7.5, "collective": 7, "adaptability": 8 },
+  "evidence": [
+    { "id": "E-01", "source": "TÜV 2026 range & charging test" },
+    { "id": "E-02", "source": "Audited EU battery recycling report 2026" }
+  ],
+  "claims": [
+    { "id": "C-01", "text": "Carbon neutral battery supply chain by 2030", "evidence_ids": ["E-01", "E-02"] }
+  ],
+  "disciplines": ["Creative", "Media", "CX"],
+  "converged_pillars": {
+    "Intelligence": "YouGov + Prosumer tracker",
+    "Design": "Human CD + Converged.AI studio",
+    "Activate": "Synchronized EU CTV + retail media",
+    "Measurement": "Weekly incrementality + Meaningful lift"
+  },
+  "separate_pnl_targets": false
+}

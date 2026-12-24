@@ -1,0 +1,1 @@
+AI agents will not replace creative directors — they expose brands with nothing meaningful to say. According to Havas Meaningful Brands 2026 research, 78% of brands could disappear without consumers caring. Meanwhile, EU AI Act Article 50 sets fines up to 3% of global turnover.

@@ -1,0 +1,18 @@
+{
+  "name": "EMEA-US AI Launch",
+  "markets": ["EU", "US", "UK", "TR"],
+  "annual_turnover_eur": 800000000,
+  "assets": [
+    {
+      "id": "hero-film-30s",
+      "uses_ai": true,
+      "ai_disclosed": true,
+      "c2pa_watermark": true,
+      "human_reviewed": true,
+      "uses_voice_or_face_clone": false,
+      "uses_client_data_for_training": false,
+      "copy_text": "Built for modern urban mobility.",
+      "evidence_ids": ["E-01", "E-02"]
+    }
+  ]
+}

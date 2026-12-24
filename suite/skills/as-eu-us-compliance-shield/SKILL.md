@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:
   suite: serhat-local-advisor
-  version: "2.0.0"
+  version: "4.0.0"
 ---
 
 # EU, US, UK & Turkey Cross-Border Compliance Shield
@@ -61,3 +61,14 @@ Do NOT use this skill as a substitute for signed outside legal counsel; it is a 
 - `references/eu-us-compliance.md` — 2026 EU AI Act Art. 50, FTC, ASA, GDPR/CCPA & TR 6502 matrix.
 - `templates/cross-border-signoff.md` — pre-launch cross-border asset & rights sign-off sheet.
 - `examples/eu-us-audit-walkthrough.md` — worked blocked vs. cleared EU/US AI influencer example.
+
+## Standalone Script (Structured Per-Asset Auditor)
+
+Audit a multi-asset campaign JSON against EU AI Act Art. 50, US FTC Section 5, US IL BIPA biometric, GDPR/CCPA, UK ASA CAP, and TR 6502:
+
+```bash
+node scripts/compliance-audit.mjs --campaign assets/campaign.example.json --write findings.json
+```
+
+- Exits `0` (`CROSS_BORDER_CLEARED`) only when zero severity-4 blockers exist.
+- Exits `2` (`COMPLIANCE_BLOCKED`) with structured `COMP-XX` findings and exact EUR statutory exposure.

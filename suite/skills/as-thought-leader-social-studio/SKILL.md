@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:
   suite: serhat-local-advisor
-  version: "2.0.0"
+  version: "4.0.0"
 ---
 
 # Executive Thought Leadership, Newsletter & GEO Studio
@@ -73,3 +73,14 @@ Bundled directly from `aisocialgeo` (scan -> competitor gap -> brand-voice claim
 - `references/aisocialgeo/DIFFERENTIATION.md` — category differentiation against legacy tools.
 - `references/aisocialgeo/PLATFORM-DIAGNOSIS.md` — platform-level diagnostics.
 - `references/aisocialgeo/STRATEGY-ECOSYSTEM.md` — broader GEO & social ecosystem map.
+
+## Standalone Script (Real `aisocialgeo` ClaimGuard)
+
+Verify every numeric claim in a LinkedIn/newsletter draft against a verified facts file using canonical EU/US number normalization (`1.234,5` / `1,234.5` / `1,5` / `3.5`):
+
+```bash
+python3 scripts/claimguard.py --draft assets/draft.example.md --facts assets/facts.example.md
+```
+
+- Exits `0` (`CLAIMS_VERIFIED`) only when **every** numeric token is backed by `--facts`.
+- Exits `2` (`UNBACKED_NUMERIC_CLAIMS`) and locks unbacked tokens with `[DOĞRULANMALI]`.

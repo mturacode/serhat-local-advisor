@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:
   suite: serhat-local-advisor
-  version: "2.0.0"
+  version: "4.0.0"
 ---
 
 # Havas Meaningful Brands™ & Converged.AI
@@ -66,3 +66,14 @@ Weighted score vs. 78% apathy baseline, `trust_tier`, explicit `purpose_washing_
 - `references/havas-meaningful-converged.md` — full scoring rubric, Converged.AI pillars & One-P&L gate.
 - `templates/village-one-pnl-brief.md` — fillable account & Converged.AI brief template.
 - `examples/global-auto-meaningful-audit.md` — worked EMEA & TR launch example.
+
+## Standalone Script (Structured Brief & Evidence Linter)
+
+Validate an account JSON (`pillars`, `evidence[]`, `claims[]`, `disciplines[]`, `converged_pillars{}`):
+
+```bash
+node scripts/meaningful-lint.mjs --brief assets/account.example.json
+```
+
+- Automatically caps `Collective` at `5.0` if any green/purpose claim references fewer than `2` valid `evidence_ids`.
+- Exits `2` (`REWORK_REQUIRED`) on purpose-washing, score `<65`, `<3` Village disciplines, missing Converged.AI pillars, or `separate_pnl_targets=true`.

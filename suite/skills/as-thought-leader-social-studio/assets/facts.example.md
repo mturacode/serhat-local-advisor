@@ -1,0 +1,2 @@
+- Havas Meaningful Brands 2026: roughly 78% of brands could disappear without consumers caring.
+- EU AI Act Article 50: fines up to EUR 15,000,000 or 3% of global annual turnover.

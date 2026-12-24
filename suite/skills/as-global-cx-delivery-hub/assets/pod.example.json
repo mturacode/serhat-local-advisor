@@ -1,0 +1,13 @@
+{
+  "client": "EMEA Retail Group",
+  "region": "EU",
+  "annual_billable_hours_per_fte": 1600,
+  "utilization_pct": 76,
+  "overlap_hours": 5,
+  "roles": [
+    { "role": "Strategy Lead", "fte": 2, "bill_rate_eur": 120, "cost_eur": 62, "onshore_rate_eur": 185 },
+    { "role": "CX / UX Designer", "fte": 5, "bill_rate_eur": 92, "cost_eur": 44, "onshore_rate_eur": 140 },
+    { "role": "AI / Data Engineer", "fte": 3, "bill_rate_eur": 105, "cost_eur": 52, "onshore_rate_eur": 155 },
+    { "role": "Producer / QA", "fte": 2, "bill_rate_eur": 78, "cost_eur": 38, "onshore_rate_eur": 120 }
+  ]
+}

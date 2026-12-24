@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:
   suite: serhat-local-advisor
-  version: "2.0.0"
+  version: "4.0.0"
 ---
 
 # Global CX Delivery Hub & Prosumer Radar
@@ -63,3 +63,14 @@ CFO-ready EUR P&L summary, onshore client savings, 4-scenario FX/wage stress mat
 - `references/global-cx-prosumer.md` — near-shore unit economics & Prosumer lead thresholds.
 - `templates/cx-hub-pod-brief.md` — fillable TR→EU/US delivery pod & FX brief template.
 - `examples/emea-cx-hub-and-prosumer.md` — worked Istanbul→London/Frankfurt CX pod example.
+
+## Standalone Script (Multi-Role Pod P&L & FX Simulator)
+
+Model a multi-role Istanbul → EU/UK/US delivery pod roster JSON:
+
+```bash
+node scripts/hub-pnl.mjs --pod assets/pod.example.json
+```
+
+- Outputs role-level margins, blended rate, annual GP, client savings vs onshore benchmark, break-even utilization, and `+0/+15/+25/+40%` local wage/FX stress tests.
+- Exits `2` when blended gross margin falls below `35%`.

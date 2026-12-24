@@ -63,3 +63,13 @@ Do NOT use this skill for paid ad copy or regulated product claims — use `as-t
 - `references/executive-social-geo.md` — LinkedIn 210-char hook fold, anti-slop list & GEO citability rules.
 - `templates/newsletter-and-social-pack.md` — fillable 4-channel executive publishing pack.
 - `examples/ai-agents-linkedin-pack.md` — worked AI Agents & Meaningful Brands pack example.
+
+## Real AISocialGEO Reference Library
+
+Bundled directly from `aisocialgeo` (scan -> competitor gap -> brand-voice claim guard -> LinkedIn/X draft -> before/after measurement):
+- `references/aisocialgeo/GLOBAL-GTM.md` — global go-to-market positioning across EU/US markets.
+- `references/aisocialgeo/DAGITIM-ILKELERI.md` — distribution principles & editorial trust guardrails.
+- `references/aisocialgeo/DAGITIM-OLCUMU.md` — pre/post scan attribution & measurement caveats.
+- `references/aisocialgeo/DIFFERENTIATION.md` — category differentiation against legacy tools.
+- `references/aisocialgeo/PLATFORM-DIAGNOSIS.md` — platform-level diagnostics.
+- `references/aisocialgeo/STRATEGY-ECOSYSTEM.md` — broader GEO & social ecosystem map.

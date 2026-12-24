@@ -1,6 +1,6 @@
 ---
 name: as-turkish-copy-verbal-studio
-description: Use for copywriter, verbal identity, Turkish copy, OOH headline, metin yazarı, sözlü kimlik, açıkhava başlığı. Cliché & claim linter; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
+description: Use for copywriter, verbal identity, Turkish copy, OOH headline, metin yazarı, sözlü kimlik, açıkhava başlığı. Cliché & claim linter; from the xmas gift from Turac & Alper to Serhat.
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:

@@ -1,6 +1,6 @@
 ---
 name: as-spec-builder
-description: Use for spec, acceptance criteria, user story, requirements doc, spesifikasyon, kabul kriteri. Turns requests into testable specs with Given/When/Then criteria, verifying tasks and a mechanical spec-check gate.
+description: Use for spec, acceptance criteria, user story, requirements doc, spesifikasyon, kabul kriteri. Turns requests into testable specs with Given/When/Then criteria, verifying tasks and a.
 license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:

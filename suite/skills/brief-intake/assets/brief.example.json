@@ -1,0 +1,112 @@
+{
+  "$comment": "FICTIONAL example (Örnek Sigorta is not a real company). Validates against schemas/brief.schema.json.",
+  "client": {
+    "name": "Örnek Sigorta",
+    "url": "https://www.example.com.tr",
+    "sector": "insurance",
+    "market": "TR"
+  },
+  "language": "tr",
+  "goal": {
+    "business": "Online poliçe satın alma oranını artırmak, çağrı merkezine düşen basit soruları azaltmak",
+    "northStarKpi": "Teklif → ödeme tamamlama oranı ↑ (bugün ~%9)",
+    "secondaryKpis": [
+      "Çağrı merkezi 'poliçe durumu' aramaları ↓",
+      "Mobil NPS ↑"
+    ]
+  },
+  "audience": {
+    "primary": "28–45 yaş, ilk kez kasko/sağlık poliçesi alan, mobilde karar veren bireyler",
+    "secondary": [
+      "Mevcut müşteriler (yenileme)",
+      "Acenteler"
+    ]
+  },
+  "jtbd": "Aracımı yeni aldığımda, birkaç dakika içinde güvenilir bir kasko teklifi görüp satın almak istiyorum ki trafiğe gönül rahatlığıyla çıkayım.",
+  "scope": {
+    "deliverables": [
+      "design-spec",
+      "cx-audit",
+      "3 concept routes",
+      "storybook",
+      "content strategy",
+      "project plan",
+      "deck"
+    ],
+    "journeys": [
+      "Teklif al → satın al",
+      "Hasar bildir",
+      "Poliçe yenile"
+    ],
+    "outOfScope": [
+      "Acente portalı"
+    ]
+  },
+  "sites": {
+    "client": "https://www.example.com.tr",
+    "competitors": [
+      {
+        "name": "Rakip A",
+        "url": "https://rakip-a.com.tr"
+      },
+      {
+        "name": "Rakip B",
+        "url": "https://rakip-b.com.tr"
+      }
+    ],
+    "inspiration": [
+      {
+        "name": "Lemonade",
+        "url": "https://www.lemonade.com",
+        "why": "Sohbet tabanlı teklif akışı, sıcak ton"
+      },
+      {
+        "name": "Monzo",
+        "url": "https://monzo.com",
+        "why": "Finansal ürünü sade ve insani anlatma"
+      }
+    ]
+  },
+  "constraints": {
+    "brand": "Logo ve kurumsal kırmızı korunacak",
+    "legal": "KVKK aydınlatma metni, SEDDK bilgilendirmeleri",
+    "tech": "Next.js + headless CMS hedefleniyor",
+    "accessibility": "WCAG 2.2 AA",
+    "deadline": "Pitch: 3 hafta"
+  },
+  "knownPains": [
+    "Teklif formu 14 adım",
+    "Mobilde fiyat sonradan değişiyor"
+  ],
+  "mustKeep": [
+    "Kırmızı marka rengi",
+    "'Yanınızdayız' sloganı"
+  ],
+  "stakeholders": [
+    {
+      "name": "Pazarlama Direktörü",
+      "role": "Karar verici, bütçe sahibi"
+    },
+    {
+      "name": "Dijital Ürün Müdürü",
+      "role": "Günlük muhatap, teslimatları kabul eder"
+    },
+    {
+      "name": "BT Mimarı",
+      "role": "Teknik fizibilite ve entegrasyonlar"
+    },
+    {
+      "name": "Uyum Yöneticisi",
+      "role": "SEDDK ve KVKK metinlerinin onayı"
+    }
+  ],
+  "openQuestions": [
+    "Çağrı merkezi arama nedenleri kırılımı paylaşılabilir mi?",
+    "Headless CMS seçimi yapıldı mı, yoksa öneri mi bekleniyor?"
+  ],
+  "assumptions": [
+    "Teklif → ödeme oranı (~%9) müşterinin GA4 verisinden; kickoff'ta doğrulanacak",
+    "Mobil trafik payı %70+ (sektör ortalaması, müşteri verisi bekleniyor)",
+    "Hasar bildir yolculuğu için giriş gerekmiyor"
+  ]
+}

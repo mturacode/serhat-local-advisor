@@ -1,0 +1,89 @@
+{
+  "client": {
+    "name": "Fırın Kare (kurgusal)",
+    "sector": "Paketli atıştırmalık",
+    "market": "TR"
+  },
+  "job": {
+    "type": "campaign",
+    "deliverable": "Yeni tam tahıllı kraker için lansman kampanyası: fikir, kanal uyarlamaları ve 20 sn film"
+  },
+  "language": "tr",
+  "goal": {
+    "business": "Yeni tam tahıllı krakerin ilk üç ayda zincir marketlerde deneme satın alımını sağlamak; ürün rafta ama kategori alışkanlığı rakip markada.",
+    "northStarKpi": "İlk 12 haftada ilk kez satın alan hane oranı (panel verisi)",
+    "secondaryKpis": [
+      "Kampanya içeriğinin sonuna kadar izlenme oranı",
+      "Mağaza içi tadım standında dönüşüm"
+    ]
+  },
+  "audience": {
+    "primary": "İş çıkışı markete uğrayan, çocuğunun beslenme çantasını akşamdan hazırlayan 30-45 yaş ebeveynler"
+  },
+  "jtbd": "Akşam beslenme çantasını hazırlarken, çocuğumun yiyeceği ama içim rahat edecek bir atıştırmalık koymak istiyorum ki sabah yeniden düşünmek zorunda kalmayayım.",
+  "scope": {
+    "deliverables": [
+      "Kampanya fikri (üç yol, biri önerilir)",
+      "Kanal uyarlamaları",
+      "20 sn film storyboard'u"
+    ],
+    "channels": [
+      "Instagram Reels",
+      "YouTube ön yükleme",
+      "Mağaza içi raf ekranı",
+      "E-bülten"
+    ],
+    "outOfScope": [
+      "Ambalaj değişikliği",
+      "Web sitesi yenilemesi"
+    ],
+    "destination": "Zincir marketlerdeki raf; tıklanacak bir sayfa yok"
+  },
+  "constraints": {
+    "brand": "Mevcut logo ve ambalaj rengi korunur.",
+    "legal": "Sağlık beyanı yapılmaz; içerik oranı ambalajdaki ifadeyle aynen yazılır.",
+    "deadline": "Lansman haftası müşteriyle belirlenecek"
+  },
+  "stakeholders": [
+    {
+      "role": "Pazarlama müdürü (fikir onayı)"
+    },
+    {
+      "role": "Hukuk danışmanı (beyan onayı)"
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Panel verisine erişim var.",
+      "confirmedBy": "Pazarlama müdürü",
+      "how": "panel sağlayıcısının raporu",
+      "by": "ilk hafta"
+    }
+  ],
+  "openQuestions": [
+    "Tadım standı hangi zincirlerde kurulabiliyor?"
+  ],
+  "production": {
+    "format": "lansman filmi",
+    "durationSec": 20,
+    "aspectRatio": "16:9",
+    "channels": [
+      "YouTube ön yükleme"
+    ],
+    "productionRoute": "undecided",
+    "versions": [
+      {
+        "name": "Reels kesimi",
+        "durationSec": 20,
+        "aspectRatio": "9:16",
+        "channel": "Instagram Reels"
+      },
+      {
+        "name": "Raf ekranı döngüsü",
+        "durationSec": 10,
+        "aspectRatio": "16:9",
+        "channel": "Mağaza içi raf ekranı"
+      }
+    ]
+  }
+}

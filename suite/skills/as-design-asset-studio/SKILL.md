@@ -1,6 +1,6 @@
 ---
 name: as-design-asset-studio
-description: Use for infographic, poster, social graphic, theme palette, infografik, afiş. HTML/CSS/SVG 21x21 assets & 11 themes; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
+description: Use for infographic, poster, social graphic, theme palette, infografik, afiş. HTML/CSS/SVG 21x21 assets & 11 themes; from the xmas gift from Turac & Alper to Serhat.
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:

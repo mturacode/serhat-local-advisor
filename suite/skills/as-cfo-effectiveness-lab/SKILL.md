@@ -1,6 +1,6 @@
 ---
 name: as-cfo-effectiveness-lab
-description: Use for CFO budget, 60/40, eSOV, Going Dark, System1, Cost of Dull, marka bütçesi, reklam ön testi. IPA splits, eSOV share model & System1 pre-test; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
+description: Use for CFO budget, 60/40, eSOV, Going Dark, System1, Cost of Dull, marka bütçesi, reklam ön testi. IPA splits, eSOV share model & System1 pre-test; from the xmas gift from.
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:

@@ -1,6 +1,6 @@
 ---
 name: as-creative-director-review
-description: Use for creative director review, logo swap, hybrid/full AI ad, RÖK check, kreatif direktör, reklam filmi. 6-axis scoring, AI tier & RÖK gate; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
+description: Use for creative director review, logo swap, hybrid/full AI ad, RÖK check, kreatif direktör, reklam filmi. 6-axis scoring, AI tier & RÖK gate; from the xmas gift from.
 license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:

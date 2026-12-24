@@ -1,6 +1,6 @@
 ---
 name: as-brief-deconstructor
-description: Use for client brief, consumer tension, müşteri brief, brief aç, tüketici içgörüsü. Problem, tension, scope & triage; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
+description: Use for client brief, consumer tension, müşteri brief, brief aç, tüketici içgörüsü. Problem, tension, scope & triage; from the xmas gift from Turac & Alper to Serhat.
 license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:

@@ -1,0 +1,66 @@
+{
+  "client": {
+    "name": "Yaka Belediyesi (kurgusal)",
+    "sector": "Yerel yönetim",
+    "market": "TR, tek ilçe"
+  },
+  "job": {
+    "type": "service",
+    "deliverable": "İmar durumu başvurusu için yolculuk haritası, hizmet planı ve ölçüm programı"
+  },
+  "language": "tr",
+  "goal": {
+    "business": "İmar durumu başvurusunda vatandaşın şubeye ikinci kez gelmesini azaltmak; başvuruların bir kısmı eksik belge yüzünden yineleniyor ve çağrı merkezi aynı soruyu tekrar tekrar yanıtlıyor.",
+    "northStarKpi": "Tek seferde tamamlanan başvuru oranı (başvuru sistemi kayıtları)",
+    "secondaryKpis": [
+      "Çağrı merkezinde başvuru durumu sorusu sayısı",
+      "Başvurudan sonuca geçen gün sayısı"
+    ]
+  },
+  "audience": {
+    "primary": "Arsası ya da binası için imar durumu belgesi almak isteyen, süreci ilk kez yaşayan mülk sahipleri"
+  },
+  "jtbd": "Tapumla ilgili bir işlem yapmam gerektiğinde, hangi belgeyle nereye gideceğimi tek seferde öğrenmek istiyorum ki izin alıp ikinci kez gelmek zorunda kalmayayım.",
+  "scope": {
+    "deliverables": [
+      "Yolculuk haritası",
+      "Hizmet planı (ön sahne, arka sahne, sistemler)",
+      "Ölçüm programı"
+    ],
+    "journeys": [
+      "Bilgi alma → başvuru → eksik belge tamamlama → belgeyi teslim alma"
+    ],
+    "touchpoints": [
+      "Belediye web sayfası",
+      "Çağrı merkezi",
+      "Başvuru masası",
+      "SMS bildirimi",
+      "Vezne"
+    ],
+    "outOfScope": [
+      "Başvuru yazılımının değiştirilmesi"
+    ]
+  },
+  "constraints": {
+    "legal": "Belge listesi mevzuattan gelir; değiştirilemez, yalnızca anlatımı değişir.",
+    "deadline": "Meclis sunumu tarihi müşteriyle belirlenecek"
+  },
+  "knownPains": [
+    "Eksik belgeyle gelen vatandaş geri çevriliyor",
+    "Çağrı merkezi başvuru durumunu göremiyor"
+  ],
+  "stakeholders": [
+    {
+      "role": "İmar müdürü (hizmet planı onayı)"
+    },
+    {
+      "role": "Çağrı merkezi sorumlusu"
+    }
+  ],
+  "assumptions": [
+    "Başvuru sistemi tek seferde tamamlanma oranını verebiliyor; bilgi işlem doğrulayacak."
+  ],
+  "openQuestions": [
+    "SMS bildirimi hangi aşamalarda gönderiliyor?"
+  ]
+}

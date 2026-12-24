@@ -1,6 +1,6 @@
 ---
 name: as-turkey-risk-shield
-description: Use for Reklam Kurulu, greenwashing, dark pattern, linç riski, kriz masası, 10 Kasım. 2026 6502 fine & crisis shield; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
+description: Use for Reklam Kurulu, greenwashing, dark pattern, linç riski, kriz masası, 10 Kasım. 2026 6502 fine & crisis shield; from the xmas gift from Turac & Alper to Serhat.
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:

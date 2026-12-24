@@ -1,6 +1,6 @@
 ---
 name: as-ai-visual-director
-description: Use for AI visual direction, image/video prompt, storyboard, character consistency, AI görsel, storyboard hazırla. Code-vs-gen routing, anchors & pixel QA; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
+description: Use for AI visual direction, image/video prompt, storyboard, character consistency, AI görsel, storyboard hazırla. Code-vs-gen routing, anchors & pixel QA; from the xmas gift from.
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:

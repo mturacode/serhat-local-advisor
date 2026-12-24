@@ -1,0 +1,78 @@
+{
+  "client": {
+    "name": "Kent Su (kurgusal)",
+    "sector": "Belediye su idaresi",
+    "market": "TR, tek büyükşehir"
+  },
+  "job": {
+    "type": "film",
+    "deliverable": "Metro istasyonlarındaki dolum musluklarını tanıtan 15 saniyelik dikey film"
+  },
+  "language": "tr",
+  "goal": {
+    "business": "Metro istasyonlarına kurulan 40 ücretsiz dolum musluğunun kullanımını artırmak; musluklar kuruldu ama yolcuların çoğu varlığını bilmiyor.",
+    "northStarKpi": "Musluk başına günlük dolum sayısı (sayaçtan), kampanya öncesi 4 haftalık ortalamaya göre",
+    "secondaryKpis": [
+      "Filmi sonuna kadar izleme oranı",
+      "İstasyon ekranı yanındaki muslukta dolum sayısı"
+    ]
+  },
+  "audience": {
+    "primary": "Her gün metroyla işe gidip gelen, yanında şişe taşıyan ya da istasyonda pet şişe su alan yetişkinler"
+  },
+  "jtbd": "Sabah işe giderken susadığımda, kuyruğa girmeden ve para ödemeden şişemi doldurmak istiyorum ki günün geri kalanında su almak zorunda kalmayayım.",
+  "scope": {
+    "deliverables": [
+      "15 sn dikey film (storyboard, çekim listesi, üretim devri)"
+    ],
+    "outOfScope": [
+      "Musluk tabelası tasarımı",
+      "Web sitesi ve uygulama"
+    ],
+    "destination": "İstasyondaki dolum musluğu; tıklanacak bir sayfa yok"
+  },
+  "production": {
+    "format": "kısa tanıtım filmi",
+    "durationSec": 15,
+    "aspectRatio": "9:16",
+    "channels": [
+      "İstasyon içi dikey ekranlar",
+      "Instagram Reels"
+    ],
+    "productionRoute": "undecided",
+    "cta": "Bring your bottle. Refill here.",
+    "fixedWording": [
+      "Bring your bottle. Refill here."
+    ],
+    "assets": [
+      {
+        "label": "Soluk sarı metal şişe (ana nesne)",
+        "rights": "to-clear"
+      },
+      {
+        "label": "Dolum musluğu ve istasyon mekânı",
+        "rights": "to-clear"
+      }
+    ]
+  },
+  "constraints": {
+    "brand": "Logo ve kurum adı filmde yer almaz; musluk markasız görünür.",
+    "legal": "İstasyonda çekim için işletme izni gerekir.",
+    "deadline": "Karar: storyboard onayı"
+  },
+  "stakeholders": [
+    {
+      "role": "Kurumsal iletişim müdürü (storyboard onayı)"
+    },
+    {
+      "role": "İstasyon işletme sorumlusu (çekim izni)"
+    }
+  ],
+  "assumptions": [
+    "Sayaç verisi musluk bazında günlük alınabiliyor; iletişim müdürü ilk hafta doğrulayacak.",
+    "Çağrı metni şimdilik İngilizce; Türkçe karşılığı kurumdan beklenecek."
+  ],
+  "openQuestions": [
+    "Film canlı çekim mi olacak, animasyon mu? İşletme izni süresine bağlı."
+  ]
+}

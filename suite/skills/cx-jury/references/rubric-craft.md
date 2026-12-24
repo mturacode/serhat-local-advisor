@@ -1,0 +1,100 @@
+<!-- Adapted from juliobsz/skills jury/references/quality-bar.md (MIT, (c) 2026 Julio). The critic brief moved to critic-brief.md; jury scores never appear here. -->
+# The quality bar: how award sites are scored, the rubric, and the critic brief
+
+The bar is the Awwwards scoring system. It is public, detailed, and backed by years of real
+scores. The goal is a site that would hold up in front of that jury; submitting is optional and
+up to the owner. These skills are not affiliated with Awwwards, and every score they give is an
+estimate.
+
+## The system (awwwards.com/about-evaluation, verified Oct 2026)
+
+| Criterion | Weight | What reviewers actually judge |
+|---|---|---|
+| Design | 40% | Craft and control: the typographic system, layout and negative space, color and contrast, consistency, detail. Sites that feel "inevitable" score highest. Piling on effects reads as a lack of control. |
+| Usability | 30% | Orientation in under 3 s, clear navigation, load time, responsiveness on real phones, accessibility (keyboard, focus, reduced motion), feedback on interaction. |
+| Creativity | 20% | Originality with intent: an idea that could not be moved to another brand. Generic tropes are discounted. |
+| Content | 10% | Real, specific copy and imagery integrated into the design. Placeholder content is noticed. |
+
+- Honorable Mention starts at 6.5. Site of the Day is the highest score of the day, and recent
+  winners average 7.2 to 7.6.
+- The developer review looks for scores above 7 in six areas: **Semantics/SEO,
+  Animations/Transitions, Accessibility, WPO (web performance), Responsive Design, and
+  Markup/Meta-data.**
+
+## What gets punished
+
+- A polished template with no point of view. Effects bolted on rather than choreographed.
+- Hard cuts or plain fades between states ("craft lives between states").
+- A WebGL hero at 18 to 20 fps on a mid-range phone, a 9 MB page, a 6-second progress bar.
+- Desktop-only thinking: a broken or squished mobile layout caps a site at Honorable Mention.
+- A custom cursor that hides the native one, missing focus states, low contrast.
+- A dead site: primary hovers that only swap a color, a concept that freezes the moment the
+  visitor stops. Reviewers call it
+  "static" or "a template" even when the frames are well composed.
+- Lorem ipsum, stock imagery, machine-translated copy.
+- Borrowed concepts: this season's horizontal gallery, the same distortion everyone ships.
+
+## Critic's self-test (do this on your screenshots)
+
+1. Screenshot the hero. Is the static frame strong on its own?
+2. Throttle (4x CPU, slow 4G). Does it still paint quickly and hold its frame rate? `shoot.mjs`
+   runs its mobile pass this way: read `mobile.vitals` and `mobile.scrollFps`.
+3. Watch the transitions between states, not just between pages.
+4. Toggle reduced motion. Is the site complete and calm?
+5. Open it at phone width. Is it designed, or squished?
+6. Point at things. Do the links, buttons and images answer in one voice? Leave the mouse
+   still for five seconds. Does the concept still breathe?
+
+## Score rubric (1 to 10, with evidence from specific screenshots)
+
+Score as a skeptical critic. Every score needs evidence, for example: "d-01-hero: display type 18vw,
+tracking -0.05em, optically aligned to the grid; the static frame works as a poster." No
+evidence, no points.
+
+**Design (40%)**
+- 6: clean and consistent, but could be any template; safe type; uniform spacing.
+- 7: a clear typographic system, an intentional palette, good hierarchy; one or two memorable compositions.
+- 8: every frame composed; type used as image; rhythm varied on purpose; every detail designed (hover, focus, captions, footer, 404).
+- 9: inevitable. Nothing to add or remove, and a visual language you could recognize from a crop.
+
+**Usability (30%)**
+- 6: works, but the loader is long, nav is unclear on some page, mobile is squished, or FPS drops.
+- 7: fast, clear nav, mobile works, reduced motion is acceptable.
+- 8: instant orientation, mobile composed for the hand, transitions never block, accessibility basics complete, 60 fps, every primary hover target answers in the site's own motion, not a color swap alone (`h-*` pairs; `hover.noHoverChange` empty).
+- 9: all of 8, plus delightful feedback everywhere and zero friction on every device.
+
+**Creativity (20%)**
+- 6: known patterns, competently assembled.
+- 7: one idea specific to the subject, partially carried through.
+- 8: the concept drives layout, motion and the signature moment; something reviewers haven't seen this month.
+- 9: a new interaction idea that becomes a reference for others.
+
+**Content (10%)**
+- 6: placeholder-feeling or generic copy.
+- 7: specific copy, honest imagery, a clear story.
+- 8: copy with voice and real substance; case studies explain the problem, the idea and the outcome.
+
+**Developer (each 1 to 10):** Semantics/SEO, Animations/Transitions, Accessibility, WPO,
+Responsive, Markup/Meta-data. Use the `audit.mjs` and `shoot.mjs` reports as evidence. An 8
+needs everything in its row; each miss costs a point or more. The audit reads the HTML the
+server sends, while `report.json` reads the page after JavaScript ran. When they disagree (the
+audit finds no `<h1>`, `desktop.h1` lists one), the element only exists after JavaScript: that
+is a Semantics/SEO risk, not a missing element.
+
+| Area | Evidence | An 8 needs |
+|---|---|---|
+| Semantics/SEO | audit: lang, one `<h1>`, heading order, `<main>`, titles, descriptions, canonical, robots, sitemap, JSON-LD, 404 status | 0 audit FAILs in the area, a unique title and description per page, a real 404 |
+| Animations/Transitions | `d-90`..`d-92` frames, `h-*` pairs, `hover`, `desktop.idleMotion`, `scrollFps` | a continuous transition between pages, no primary target in `noHoverChange` or a text-color-only `colorOnly`, smooth scroll |
+| Accessibility | `a11y` (axe), `keyboard`, `k-*` and `r-*` frames, `reduced.hiddenText`, `reduced.moving` | 0 serious or critical axe violations, a skip link first, every focus stop visible, `hiddenText` 0, nothing still moving under reduced motion |
+| WPO | `mobile.vitals`, `mobile.loaderMs` (null: no loader), `desktop.settledMs` and `mobile.settledMs`, `mobile.loadMs`, `mobile.scrollFps`, the audit's heaviest-page line | throttled mobile LCP under 2.5 s, CLS under 0.05, a loader or intro done within 2.6 s, JS under 300 KB gzipped, a page under 3 MB. `loadMs` is when the last asset arrived, not when visitors could read: judge waiting by LCP and the loader |
+| Responsive | `m-*` frames, `overflowX` and `offenders`, `smallTargets` | no overflow, tap targets of at least 24 px, a phone layout composed rather than squished |
+| Markup/Meta-data | audit: OG and Twitter tags, `og:image` loads, favicon, viewport, alt text, accessible names | 0 audit FAILs in the area, an OG image that loads |
+
+Weighted overall = 0.4 Design + 0.3 Usability + 0.2 Creativity + 0.1 Content.
+
+## Agency additions (cx-studio)
+
+- **Evidence keys.** Cite pack-relative paths: `shots/home/d-01-hero.png`, `shots/home/report.json#mobile.vitals`, `audit.txt#FAIL`. `scorecard.mjs` rejects any file not in the pack.
+- **Turkish sites.** A heading that renders "ISTANBUL" for "İstanbul", or a fallback font on ğ, ş or İ (visible as a different weight or x-height in a frame), costs Design a point: it is a craft-floor miss to a Turkish reader. `site-craft/scripts/glyphs.mjs` gives a measured answer.
+- **Cookie and consent banners** count. One that covers the hero on `m-01` at 390 px is a Usability finding, not noise.
+- **Regulated content** (insurance, banking): legal text that is legible and placed where the decision is made is good Content, not clutter.

@@ -1,0 +1,845 @@
+{
+  "$comment": "Single source of truth for the cx-studio flow. cx.mjs and lint.mjs read this. `routes` says which stages a kind of job passes through, in order; an entry written as an object overrides that stage's `requires` and `optional` on this route. A project's manifest names its route (missing means `defaultRoute`). A stage's `skill` is a folder in this plugin, or `plugin:skill` when another plugin of the set does the work (`plugin` names it for the install hint). Paths in `outputs` are relative to the stage dir; `*` = at least one match. `optional: true` stages never block the flow; skip them with `cx.mjs skip`. `must` lists what a stage's main document has to cover (label and a case-insensitive pattern, Turkish or English); `titleTr` is the stage title shown in a Turkish PLAN.md.",
+  "projectRoot": "cx-projects",
+  "defaultRoute": "site",
+  "routes": {
+    "site": {
+      "title": "Digital product or site: design spec, audit, truth, concepts as prototypes, design system, content, plan, deck",
+      "jobType": "site",
+      "stages": [
+        "brief",
+        "extract",
+        "reproduce",
+        "research",
+        "audit",
+        "insight",
+        "frame",
+        "concepts",
+        "craft",
+        "storyboard",
+        "system",
+        "content",
+        "plan",
+        "deck"
+      ]
+    },
+    "film": {
+      "title": "Film, animation, interactive brand experience or 3D product film: brief, storyboard, production",
+      "jobType": "film",
+      "stages": [
+        "brief",
+        {
+          "id": "research",
+          "optional": true,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "brand",
+          "optional": true,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "insight",
+          "optional": true,
+          "requires": [
+            "research"
+          ]
+        },
+        {
+          "id": "storyboard",
+          "optional": false,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "production",
+          "optional": true,
+          "requires": [
+            "storyboard"
+          ]
+        },
+        {
+          "id": "qa",
+          "optional": true,
+          "requires": [
+            "storyboard"
+          ]
+        },
+        {
+          "id": "plan",
+          "optional": true,
+          "requires": [
+            "storyboard"
+          ]
+        },
+        {
+          "id": "deck",
+          "optional": true,
+          "requires": [
+            "storyboard"
+          ]
+        }
+      ]
+    },
+    "campaign": {
+      "title": "Campaign and content with or without a site: idea, channel adaptation, optional film",
+      "jobType": "campaign",
+      "stages": [
+        "brief",
+        {
+          "id": "research",
+          "optional": true,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "brand",
+          "optional": true,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "voice",
+          "optional": true,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "insight",
+          "optional": true,
+          "requires": [
+            "research"
+          ]
+        },
+        {
+          "id": "idea",
+          "optional": false,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "storyboard",
+          "optional": true,
+          "requires": [
+            "idea"
+          ]
+        },
+        {
+          "id": "channels",
+          "optional": false,
+          "requires": [
+            "idea"
+          ]
+        },
+        {
+          "id": "production",
+          "optional": true,
+          "requires": [
+            "storyboard"
+          ]
+        },
+        {
+          "id": "qa",
+          "optional": true,
+          "requires": [
+            "channels"
+          ]
+        },
+        {
+          "id": "plan",
+          "optional": true,
+          "requires": [
+            "channels"
+          ]
+        },
+        {
+          "id": "deck",
+          "optional": true,
+          "requires": [
+            "channels"
+          ]
+        }
+      ]
+    },
+    "service": {
+      "title": "CX and service design with no screen required: customer voice, journey, blueprint, measurement",
+      "jobType": "service",
+      "stages": [
+        "brief",
+        {
+          "id": "research",
+          "optional": true,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "voice",
+          "optional": true,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "journey",
+          "optional": false,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "insight",
+          "optional": true,
+          "requires": [
+            "journey"
+          ]
+        },
+        {
+          "id": "blueprint",
+          "optional": false,
+          "requires": [
+            "journey"
+          ]
+        },
+        {
+          "id": "measure",
+          "optional": false,
+          "requires": [
+            "blueprint"
+          ]
+        },
+        {
+          "id": "plan",
+          "optional": true,
+          "requires": [
+            "blueprint"
+          ]
+        },
+        {
+          "id": "deck",
+          "optional": true,
+          "requires": [
+            "blueprint"
+          ]
+        }
+      ]
+    },
+    "packaging": {
+      "title": "Packaging concepts for a product range",
+      "jobType": "packaging",
+      "stages": [
+        "brief",
+        {
+          "id": "research",
+          "optional": true,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "brand",
+          "optional": true,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "packaging",
+          "optional": false,
+          "requires": [
+            "brief"
+          ]
+        },
+        {
+          "id": "qa",
+          "optional": true,
+          "requires": [
+            "packaging"
+          ]
+        },
+        {
+          "id": "deck",
+          "optional": true,
+          "requires": [
+            "packaging"
+          ]
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "id": "brief",
+      "dir": "00-brief",
+      "skill": "brief-intake",
+      "movement": "Immerse",
+      "gate": true,
+      "title": "Brief & success criteria",
+      "outputs": [
+        "brief.json",
+        "BRIEF.md"
+      ],
+      "titleTr": "Brief ve başarı ölçütleri"
+    },
+    {
+      "id": "extract",
+      "dir": "01-extract",
+      "skill": "design-spec-extractor",
+      "movement": "Immerse",
+      "gate": false,
+      "requires": [
+        "brief"
+      ],
+      "title": "Design-spec extraction (client + references)",
+      "outputs": [
+        "*/design-tokens.json",
+        "*/DESIGN_SPEC.md",
+        "EXTRACT_SUMMARY.md"
+      ],
+      "titleTr": "Tasarım spec çıkarımı (müşteri ve referans siteler)"
+    },
+    {
+      "id": "reproduce",
+      "dir": "01b-reproduce",
+      "skill": "reference-reproduction",
+      "movement": "Immerse",
+      "gate": false,
+      "optional": true,
+      "requires": [
+        "extract"
+      ],
+      "title": "Optional: reproduce a reference faithfully (register + diff)",
+      "outputs": [
+        "register.json",
+        "REPRODUCTION.md"
+      ],
+      "titleTr": "Bir referansın aslına sadık yeniden üretimi"
+    },
+    {
+      "id": "research",
+      "dir": "02-research",
+      "skill": "market-research",
+      "movement": "Immerse",
+      "gate": false,
+      "requires": [
+        "brief"
+      ],
+      "title": "Market, competitors, brand reputation",
+      "outputs": [
+        "MARKET.md",
+        "COMPETITORS.md",
+        "REPUTATION.md",
+        "evidence.json"
+      ],
+      "titleTr": "Pazar, rakipler ve itibar araştırması"
+    },
+    {
+      "id": "audit",
+      "dir": "03-audit",
+      "skill": "cx-audit",
+      "movement": "Diagnose",
+      "gate": false,
+      "requires": [
+        "extract"
+      ],
+      "title": "CX audit + content inventory",
+      "outputs": [
+        "CX_AUDIT.md",
+        "findings.json",
+        "inventory/inventory.csv"
+      ],
+      "titleTr": "CX denetimi ve içerik envanteri"
+    },
+    {
+      "id": "insight",
+      "dir": "04-insight",
+      "skill": "insight-synthesis",
+      "movement": "Truth",
+      "gate": true,
+      "requires": [
+        "research",
+        "audit"
+      ],
+      "title": "Human truth, JTBD, opportunity areas",
+      "outputs": [
+        "TRUTH.md",
+        "opportunities.json"
+      ],
+      "titleTr": "İnsan gerçeği, yapılacak iş, fırsat alanları"
+    },
+    {
+      "id": "frame",
+      "dir": "04b-frame",
+      "skill": "concept-studio",
+      "movement": "Truth",
+      "gate": true,
+      "requires": [
+        "insight"
+      ],
+      "title": "Flows, screen inventory and IA draft before concepts (tree test kit)",
+      "outputs": [
+        "flows.json",
+        "FLOWS.md",
+        "SCREENS.md",
+        "ia.json",
+        "tree-test/index.html"
+      ],
+      "titleTr": "Akışlar, ekran envanteri ve bilgi mimarisi taslağı"
+    },
+    {
+      "id": "concepts",
+      "dir": "05-concepts",
+      "skill": "concept-studio",
+      "movement": "Prove",
+      "gate": true,
+      "requires": [
+        "insight",
+        "frame"
+      ],
+      "title": "Concept routes (evolve / elevate / disrupt) as prototypes",
+      "outputs": [
+        "CONCEPTS.md",
+        "*/CONCEPT.md",
+        "*/tokens.json",
+        "*/prototype/index.html",
+        "selection.json"
+      ],
+      "titleTr": "Konsept yolları (çalışan prototip olarak)"
+    },
+    {
+      "id": "craft",
+      "dir": "05b-craft",
+      "skill": "site-craft",
+      "movement": "Prove",
+      "gate": true,
+      "optional": true,
+      "requires": [
+        "concepts"
+      ],
+      "title": "Optional: build the chosen route as a production site (jury QA)",
+      "outputs": [
+        "DESIGN.md",
+        "CRAFT.md",
+        "site/package.json",
+        "jury/*/critic.json"
+      ],
+      "titleTr": "Seçilen yolun yayına hazır site olarak kurulması"
+    },
+    {
+      "id": "storyboard",
+      "dir": "05c-storyboard",
+      "skill": "storyboard",
+      "movement": "Prove",
+      "gate": true,
+      "optional": true,
+      "requires": [
+        "concepts"
+      ],
+      "title": "Storyboard: beats, shots, camera, sound and rights, with exports for crew and production",
+      "outputs": [
+        "storyboard.json",
+        "STORYBOARD.md",
+        "exports/storyboard.md",
+        "exports/shots.csv"
+      ],
+      "titleTr": "Storyboard: vuruşlar, çekimler, kamera, ses, haklar ve üretim dışa aktarımları"
+    },
+    {
+      "id": "system",
+      "dir": "06-system",
+      "skill": "storybook-builder",
+      "movement": "System",
+      "gate": false,
+      "requires": [
+        "concepts"
+      ],
+      "title": "Design system in Storybook (React + Tailwind + shadcn)",
+      "outputs": [
+        "storybook/package.json",
+        "storybook/src/styles/theme.css",
+        "STORYBOOK.md",
+        "check-report.json"
+      ],
+      "titleTr": "Storybook'ta tasarım sistemi"
+    },
+    {
+      "id": "content",
+      "dir": "07-content",
+      "skill": "content-strategy",
+      "movement": "System",
+      "gate": false,
+      "requires": [
+        "audit",
+        "insight"
+      ],
+      "title": "Mental model, IA, content model, voice, governance",
+      "outputs": [
+        "CONTENT_STRATEGY.md",
+        "MENTAL_MODEL.md",
+        "IA.md",
+        "content-model.json"
+      ],
+      "titleTr": "Zihinsel model, bilgi mimarisi, içerik modeli, ses"
+    },
+    {
+      "id": "plan",
+      "dir": "08-plan",
+      "skill": "project-plan",
+      "movement": "Tell",
+      "gate": false,
+      "requires": [
+        "system",
+        "content"
+      ],
+      "title": "Delivery plan, roadmap, measurement",
+      "outputs": [
+        "PROJECT_PLAN.md",
+        "plan.json",
+        "MEASUREMENT.md"
+      ],
+      "titleTr": "Teslim planı, yol haritası, ölçüm"
+    },
+    {
+      "id": "deck",
+      "dir": "09-deck",
+      "skill": "client-deck",
+      "movement": "Tell",
+      "gate": true,
+      "requires": [
+        "plan"
+      ],
+      "title": "Client presentation",
+      "outputs": [
+        "deck/index.html",
+        "DECK_NOTES.md"
+      ],
+      "titleTr": "Müşteri sunumu"
+    },
+    {
+      "id": "brand",
+      "dir": "02c-brand",
+      "skill": "brand-and-campaign:brand-voice-and-tokens",
+      "plugin": "brand-and-campaign",
+      "movement": "Immerse",
+      "gate": false,
+      "requires": [
+        "brief"
+      ],
+      "title": "Brand system: voice traits with examples, role-named tokens, allowed pairings, open conflicts",
+      "titleTr": "Marka sistemi: örnekli ses özellikleri, rol adlı token'lar, izinli eşleşmeler, açık çelişkiler",
+      "outputs": [
+        "brand-system.md"
+      ],
+      "must": [
+        {
+          "label": "voice",
+          "pattern": "ses|ton|voice"
+        },
+        {
+          "label": "tokens",
+          "pattern": "token|renk|colou?r"
+        },
+        {
+          "label": "open decisions",
+          "pattern": "açık|karar|open|decision"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "dir": "02b-voice",
+      "skill": "customer-review-analyzer:customer-review-analyzer",
+      "plugin": "customer-review-analyzer",
+      "movement": "Diagnose",
+      "gate": false,
+      "requires": [
+        "brief"
+      ],
+      "title": "Customer voice: reviews, verbatims and tickets coded, counted and trended",
+      "outputs": [
+        "analysis-report.md"
+      ],
+      "titleTr": "Müşteri sesi: yorumlar ve kayıtlar kodlanır, sayılır, eğilimi çıkarılır",
+      "must": [
+        {
+          "label": "counts",
+          "pattern": "n ?=|adet|sayı"
+        },
+        {
+          "label": "limitations",
+          "pattern": "sınır|kısıt|limit"
+        }
+      ]
+    },
+    {
+      "id": "journey",
+      "dir": "03-journey",
+      "skill": "cx-agency-toolkit:journey-mapping",
+      "plugin": "cx-agency-toolkit",
+      "movement": "Diagnose",
+      "gate": false,
+      "requires": [
+        "brief"
+      ],
+      "title": "Journey map across every channel (branch, phone, app, mail), with evidenced pain points",
+      "outputs": [
+        "journey-map.md"
+      ],
+      "titleTr": "Bütün kanalları kapsayan yolculuk haritası",
+      "must": [
+        {
+          "label": "stages",
+          "pattern": "aşama|stage"
+        },
+        {
+          "label": "touchpoints",
+          "pattern": "temas|touchpoint|kanal"
+        },
+        {
+          "label": "pain points",
+          "pattern": "sorun|acı nokta|pain"
+        },
+        {
+          "label": "opportunities",
+          "pattern": "fırsat|opportunit"
+        }
+      ]
+    },
+    {
+      "id": "blueprint",
+      "dir": "05-blueprint",
+      "skill": "cx-agency-toolkit:service-blueprint",
+      "plugin": "cx-agency-toolkit",
+      "movement": "Prove",
+      "gate": true,
+      "requires": [
+        "brief"
+      ],
+      "title": "Service blueprint: frontstage, backstage, systems, failure points and owners",
+      "outputs": [
+        "service-blueprint.md"
+      ],
+      "titleTr": "Hizmet planı: ön sahne, arka sahne, sistemler, aksama noktaları ve sahipleri",
+      "must": [
+        {
+          "label": "frontstage",
+          "pattern": "ön sahne|frontstage"
+        },
+        {
+          "label": "backstage",
+          "pattern": "arka sahne|backstage"
+        },
+        {
+          "label": "systems",
+          "pattern": "sistem|system"
+        },
+        {
+          "label": "failure points",
+          "pattern": "aksama|hata nokta|kırılma|failure"
+        },
+        {
+          "label": "owners",
+          "pattern": "sahip|sorumlu|owner"
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "dir": "08-measure",
+      "skill": "cx-agency-toolkit:cx-measurement-program",
+      "plugin": "cx-agency-toolkit",
+      "movement": "Tell",
+      "gate": false,
+      "requires": [
+        "brief"
+      ],
+      "title": "Measurement programme: KPI tree, instruments, targets, review cadence",
+      "outputs": [
+        "measurement-program.md"
+      ],
+      "titleTr": "Ölçüm programı: gösterge ağacı, kaynaklar, hedefler, gözden geçirme",
+      "must": [
+        {
+          "label": "metrics",
+          "pattern": "gösterge|metrik|kpi|metric"
+        },
+        {
+          "label": "targets",
+          "pattern": "hedef|target"
+        },
+        {
+          "label": "data source",
+          "pattern": "kaynak|source"
+        },
+        {
+          "label": "review cadence",
+          "pattern": "sıklık|periyot|gözden geçir|cadence"
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "dir": "05-idea",
+      "skill": "brand-and-campaign:campaign-concept",
+      "plugin": "brand-and-campaign",
+      "movement": "Prove",
+      "gate": true,
+      "requires": [
+        "brief"
+      ],
+      "title": "Campaign idea: three routes with different persuasive mechanisms, stress test, recommendation",
+      "outputs": [
+        "campaign-concept.md",
+        "selection.json"
+      ],
+      "titleTr": "Kampanya fikri: üç yol, sınama, öneri",
+      "must": [
+        {
+          "label": "routes",
+          "pattern": "yol|rota|route"
+        },
+        {
+          "label": "recommendation",
+          "pattern": "öner|recommend"
+        },
+        {
+          "label": "test",
+          "pattern": "sınama|test"
+        },
+        {
+          "label": "claims that need approval",
+          "pattern": "beyan|iddia|claim"
+        }
+      ]
+    },
+    {
+      "id": "channels",
+      "dir": "06-channels",
+      "skill": "brand-and-campaign:channel-adaptation",
+      "plugin": "brand-and-campaign",
+      "movement": "System",
+      "gate": false,
+      "requires": [
+        "brief"
+      ],
+      "title": "Channel adaptation: one message spine carried to each channel's format",
+      "outputs": [
+        "channel-variants.md"
+      ],
+      "titleTr": "Kanal uyarlaması: tek mesaj omurgası, her kanalın biçiminde",
+      "must": [
+        {
+          "label": "message spine",
+          "pattern": "omurga|spine|mesaj"
+        },
+        {
+          "label": "action per channel",
+          "pattern": "çağrı|eylem|cta|action"
+        },
+        {
+          "label": "open approvals",
+          "pattern": "onay|approval"
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "dir": "06-production",
+      "skill": "local-video-studio:video-studio",
+      "plugin": "local-video-studio",
+      "movement": "Prove",
+      "gate": true,
+      "requires": [
+        "brief"
+      ],
+      "title": "Production: the approved board rendered as film, animation or interactive experience",
+      "outputs": [
+        "PRODUCTION.md"
+      ],
+      "titleTr": "Üretim: onaylı panonun film, animasyon ya da etkileşimli iş olarak yapılması",
+      "must": [
+        {
+          "label": "planned",
+          "pattern": "planlan|planned"
+        },
+        {
+          "label": "rendered",
+          "pattern": "render|üretil"
+        },
+        {
+          "label": "inspected",
+          "pattern": "incelen|izlen|inspected"
+        },
+        {
+          "label": "approved",
+          "pattern": "onay|approved"
+        }
+      ]
+    },
+    {
+      "id": "packaging",
+      "dir": "05-packaging",
+      "skill": "packaging-design-assistant:packaging-concepts",
+      "plugin": "packaging-design-assistant",
+      "movement": "Prove",
+      "gate": true,
+      "requires": [
+        "brief"
+      ],
+      "title": "Packaging routes: editable fronts per SKU, channel tiles, panel map, decision note",
+      "outputs": [
+        "Decision.md"
+      ],
+      "titleTr": "Ambalaj yolları: ürün başına ön yüz, kanal görselleri, karar notu",
+      "must": [
+        {
+          "label": "routes",
+          "pattern": "yol|rota|route"
+        },
+        {
+          "label": "decision",
+          "pattern": "karar|decision"
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "dir": "07-qa",
+      "skill": "creative-qa:brand-consistency-check",
+      "plugin": "creative-qa",
+      "movement": "Tell",
+      "gate": false,
+      "requires": [
+        "brief"
+      ],
+      "title": "Creative QA: brand consistency, accessibility and asset hand-off before release",
+      "outputs": [
+        "brand-qa.md"
+      ],
+      "titleTr": "Yayın öncesi kontrol: marka tutarlılığı, erişilebilirlik, varlık devri",
+      "must": [
+        {
+          "label": "governing rule",
+          "pattern": "kural|rule"
+        },
+        {
+          "label": "classification",
+          "pattern": "engel|blocker|advisory|öneri"
+        },
+        {
+          "label": "unverified items",
+          "pattern": "doğrulanma|unverified"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: as-session-handoff
-description: Use for handoff, end the session, switch tools, resume work, devir, oturumu bitir, kaldığım yerden. Packs done/in-flight/blocked state and next steps into a verified HANDOFF.md for lossless resumption.
+description: Use for handoff, end the session, switch tools, resume work, devir, oturumu bitir, kaldığım yerden. Packs done/in-flight/blocked state and next steps into a verified HANDOFF.md for.
 license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:

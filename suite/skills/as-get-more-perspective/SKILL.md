@@ -1,6 +1,6 @@
 ---
 name: as-get-more-perspective
-description: Use for different perspectives, advisory panel, danışma paneli, farklı bakış açıları. Adaptive panel (--preset board|strategy|idea|temporal|hats|agency|pitch), cross-exam, Delphi R2 & synthesis.
+description: Use for different perspectives, advisory panel, danışma paneli, farklı bakış açıları. Adaptive panel (--preset board|strategy|idea|temporal|hats|agency|pitch), cross-exam.
 license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:

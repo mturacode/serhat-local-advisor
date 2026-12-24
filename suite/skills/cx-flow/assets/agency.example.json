@@ -1,0 +1,33 @@
+{
+  "$comment": "Copy to cx-projects/<slug>/00-brief/agency.json and edit. Overrides house-taste defaults.",
+  "agency": {
+    "name": "Your Agency",
+    "tagline": "",
+    "website": "",
+    "logo": "",
+    "language": "tr"
+  },
+  "voice": {
+    "principles": ["Açık ve net", "Kanıta dayalı", "Cesur ama abartısız"],
+    "avoid": ["jargon yığını", "boş süperlatifler (en iyi, devrimsel)", "pasif cümleler"],
+    "formality": "siz",
+    "notes": "Müşteriye 'siz', ekip içi notlarda 'biz'. Rakamlar her zaman kaynakla."
+  },
+  "deck": {
+    "fontDisplay": "Inter, system-ui, sans-serif",
+    "fontBody": "Inter, system-ui, sans-serif",
+    "colorBg": "#0B0B0C",
+    "colorFg": "#F5F5F4",
+    "colorAccent": "#FF5A1F",
+    "colorMuted": "#8A8A86"
+  },
+  "stack": {
+    "frontend": "react-tailwind-shadcn",
+    "storybook": "11",
+    "packageManager": "npm"
+  },
+  "gates": {
+    "approvers": ["Creative Director", "Strategy Lead"],
+    "conceptRoutes": 3
+  }
+}

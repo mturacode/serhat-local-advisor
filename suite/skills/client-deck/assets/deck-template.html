@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{TITLE}}</title>
+<style>
+  :root {
+    --bg: {{BG}}; --fg: {{FG}}; --accent: {{ACCENT}}; --muted: {{MUTED}}; --paper: {{PAPER}};
+    --font-display: {{FONT_DISPLAY}}; --font-body: {{FONT_BODY}};
+    --pad: 6vw; --w: 1920; --h: 1080;
+    --line: color-mix(in srgb, var(--fg) 16%, transparent);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; }
+  body { font-family: var(--font-body); color: var(--fg); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  #deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  .slide { position: absolute; inset: 0; margin: auto; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16));
+    background: var(--bg); padding: calc(var(--pad) * .9) var(--pad); display: none; flex-direction: column; gap: 2.2vmin; container-type: size; }
+  .slide.active { display: flex; }
+  .kicker { font-size: 1.7cqh; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.06; text-wrap: balance; }
+  /* A run longer than the measure (a {{WRITE_…}} token, a URL, a long compound word) wraps inside its box, not past it. */
+  h1, h2, h3, p, li, td, th, blockquote, small { overflow-wrap: anywhere; }
+  h1 { font-size: 9cqh; max-width: 18ch; }
+  h2 { font-size: 6cqh; max-width: 24ch; }
+  p, li { font-size: 2.6cqh; line-height: 1.45; max-width: 60ch; color: color-mix(in srgb, var(--fg) 88%, transparent); }
+  .muted { color: var(--muted); }
+  ul, ol { list-style: none; display: grid; gap: 1.4cqh; }
+  ul > li::before { content: ""; display: inline-block; width: .9cqh; height: .9cqh; background: var(--accent); margin-right: 1.4cqh; transform: translateY(-.3cqh); }
+  .grow { flex: 1; min-height: 0; }
+  .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4cqw; align-items: center; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; }
+  .card { border: 1px solid var(--line); border-radius: 1.2cqh; padding: 2.4cqh; display: flex; flex-direction: column; gap: 1.2cqh; min-height: 0; }
+  .card h3 { font-family: var(--font-display); font-size: 3cqh; font-weight: 600; }
+  .shot { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 1cqh; border: 1px solid var(--line); min-height: 0; }
+  .card .shot { height: 34cqh; }
+  /* system: Storybook screens, a wide shot and the same screen narrow; widths in proportion, so both share one height. */
+  .system-shots { display: flex; gap: 1.4cqw; align-items: flex-start; min-width: 0; }
+  .system-shots .shot { flex: 16 1 0; width: 0; height: auto; aspect-ratio: 16 / 10; }
+  .system-shots .shot.narrow { flex: 4.33 1 0; aspect-ratio: 390 / 900; }
+  .statement { justify-content: center; }
+  .statement footer.src, .quote footer.src { position: absolute; left: var(--pad); bottom: 2.6cqh; }
+  .quote { justify-content: center; }
+  .statement h1 { font-size: 8cqh; max-width: 26ch; }
+  .quote blockquote { font-family: var(--font-display); font-size: 5.4cqh; line-height: 1.15; max-width: 26ch; }
+  .quote blockquote::before { content: "“"; color: var(--accent); }
+  .quote blockquote::after { content: "”"; color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: 2.2cqh; }
+  th, td { text-align: left; vertical-align: top; padding: 1.2cqh 1.4cqh; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  .embed iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 1cqh; background: var(--paper); }
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
+  .timeline .card { border-top: .5cqh solid var(--accent); }
+  .cover { justify-content: space-between; }
+  footer.src { margin-top: auto; font-size: 1.5cqh; color: var(--muted); }
+  .chrome { position: absolute; bottom: 2.6cqh; right: var(--pad); font-size: 1.5cqh; color: var(--muted); }
+
+  /* A gap said out loud: a stage that was not run, a figure that does not exist, a right that is open. */
+  .gap { border-left: .5cqh solid var(--accent); padding: .4cqh 0 .4cqh 1.8cqh; font-size: 2.2cqh; line-height: 1.4; max-width: 70ch; color: var(--fg); }
+  .gap b { font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .78em; color: var(--accent); margin-right: .8em; }
+  .hole { border: 1px dashed var(--line); border-radius: 1cqh; display: grid; place-items: center; padding: 3cqh; color: var(--muted); font-size: 2.2cqh; min-height: 30cqh; }
+
+  /* board: a storyboard sequence. Panels in order, each with its shot id, its time and its on-screen text.
+     --n panels per slide, --ar the board's aspect ratio (9/16, 16/9, 1/1, 4/5). A shot without an image is a shot card. */
+  .slide.board { padding: 5.2cqh 4.4cqw 4.6cqh; gap: 1.7cqh; }
+  .board h2 { font-size: 4.6cqh; max-width: 38ch; }
+  .panels { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.5cqw; align-items: start; counter-reset: none; }
+  .panel { display: flex; flex-direction: column; gap: .8cqh; max-width: none; font-size: 2.1cqh; line-height: 1.35; min-width: 0; }
+  .frame { height: var(--frame-h, 45cqh); aspect-ratio: var(--ar, 9 / 16); max-width: 100%; border-radius: .8cqh; overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .frame.text { background: transparent; border-style: dashed; padding: 1.6cqh; display: flex; flex-direction: column; gap: 1cqh; color: var(--fg); }
+  .frame.text .tag { font-size: 1.4cqh; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .frame.text p { font-size: 2.1cqh; line-height: 1.35; }
+  .pair { display: flex; gap: 2cqw; justify-content: center; align-items: center; --frame-h: 62cqh; }
+  .pair figure { display: flex; flex-direction: column; gap: 1cqh; }
+  .pair figcaption { font-size: 1.9cqh; color: var(--muted); }
+  .pair figcaption b { color: var(--accent); font-weight: 600; letter-spacing: .06em; margin-right: .6em; }
+  .cta { font-family: var(--font-display); font-size: 4.6cqh; line-height: 1.15; color: var(--fg); max-width: 20ch; }
+  .panel .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1cqw; font-size: 1.9cqh; color: var(--muted); max-width: none; }
+  .panel .meta b { color: var(--accent); font-weight: 600; letter-spacing: .06em; }
+  .panel p { font-size: 2.1cqh; line-height: 1.35; max-width: none; }
+  .panel .ost { color: var(--fg); font-weight: 600; }
+  .panel .ost.none { color: var(--muted); font-weight: 400; }
+  .ruler { display: flex; gap: .3cqw; font-size: 1.5cqh; color: var(--muted); align-items: stretch; }
+  .ruler span { border-top: .5cqh solid var(--accent); padding-top: .6cqh; min-width: 0; white-space: nowrap; overflow: hidden; }
+  .ruler span.off { border-top-color: var(--line); }
+  .board footer.src { margin-top: 0; }
+
+  /* figure: one wide image that must be read (a journey curve, a blueprint swimlane), on its own paper. */
+  .plate { background: var(--paper); border-radius: 1cqh; padding: 2cqh; display: flex; min-height: 0; }
+  .plate img { width: 100%; height: 100%; object-fit: contain; }
+  .figure h2 { font-size: 4.8cqh; max-width: 36ch; }
+
+  /* idea: the organising idea alone (IDEA-NN); the storyboard's describable image runs full height at the right edge. */
+  .idea .idea-image { font-size: 2.8cqh; font-style: italic; color: var(--muted); max-width: 46ch; }
+  .idea.has-bleed h1, .idea.has-bleed .idea-image, .idea.has-bleed .gap { max-width: 52%; }
+  .idea .bleed { position: absolute; top: 0; right: 0; height: 100%; width: 44%; object-fit: cover; object-position: center top; }
+  /* route: one route per slide; the signature moment fills at least 60% of the slide (deck-qa.md, work-scale rule). */
+  .route .route-copy { width: 25%; display: flex; flex-direction: column; gap: 2cqh; min-width: 0; height: 100%; }
+  .route .route-copy h2 { font-size: 4.6cqh; }
+  .route .signature { position: absolute; top: 0; right: 0; bottom: 0; width: 68%; margin: 0; display: flex; }
+  .route .signature .shot { width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 0; border: 0; }
+
+  .facts { display: grid; gap: 2.2cqh; }
+  .facts li { display: grid; grid-template-columns: 22cqw 1fr; gap: 2cqw; max-width: none; padding-top: 1.8cqh; border-top: 1px solid var(--line); }
+  .facts li::before { content: none; }
+  .facts li b { color: var(--muted); font-weight: 500; }
+  ol.asks { counter-reset: ask; gap: 2.2cqh; }
+  ol.asks li { counter-increment: ask; display: grid; grid-template-columns: 6cqh 1fr; gap: 1cqw; max-width: 76ch; padding-top: 1.8cqh; border-top: 1px solid var(--line); }
+  ol.asks li::before { content: counter(ask); font-family: var(--font-display); font-size: 4.4cqh; line-height: 1; color: var(--accent); }
+  ol.asks li small { display: block; font-size: 2cqh; color: var(--muted); }
+
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; background: #111; color: #eee; font: 15px/1.5 system-ui; padding: 14px 20px; display: none; max-height: 30vh; overflow: auto; z-index: 9; }
+  body.show-notes #notes { display: block; }
+  aside.notes { display: none; }
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { background: var(--bg); }
+    #deck { height: auto; overflow: visible; }
+    .slide { position: relative; display: flex !important; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
+    #notes { display: none !important; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .slide.active { animation: in .28s ease-out; } @keyframes in { from { opacity: 0; transform: translateY(6px); } } }
+</style>
+</head>
+<body>
+<main id="deck">
+{{SLIDES}}
+</main>
+<div id="notes"></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const params = new URLSearchParams(location.search);
+  let i = Math.max(0, Math.min(slides.length - 1, parseInt(location.hash.slice(1) || '1', 10) - 1 || 0));
+  slides.forEach((s, n) => { const c = document.createElement('div'); c.className = 'chrome'; c.textContent = `${n + 1} / ${slides.length}`; s.appendChild(c); });
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    history.replaceState(null, '', location.search + '#' + (i + 1));
+    const note = slides[i].querySelector('aside.notes');
+    document.getElementById('notes').textContent = note ? note.textContent : '';
+  }
+  if (!params.has('print')) {
+    show(i);
+    addEventListener('keydown', (e) => {
+      if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+      if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+      if (e.key === 'Home') show(0);
+      if (e.key === 'End') show(slides.length - 1);
+      if (e.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+      if (e.key.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    });
+    addEventListener('hashchange', () => show(parseInt(location.hash.slice(1), 10) - 1));
+    addEventListener('click', (e) => { if (!e.target.closest('iframe,a,button')) show(i + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+  } else { slides.forEach(s => s.classList.add('active')); }
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 name: as-award-jury-simulator
-description: Use for Effie, Felis, Kristal Elma, Brandverse, award case, ödül başvurusu, vaka filmi. Scores official rubrics, catches Effie blind leaks & case-film DQs; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
+description: Use for Effie, Felis, Kristal Elma, Brandverse, award case, ödül başvurusu, vaka filmi. Scores official rubrics, catches Effie blind leaks & case-film DQs; from the xmas gift from.
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:

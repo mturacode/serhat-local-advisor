@@ -1,6 +1,6 @@
 ---
 name: as-evidence-audit
-description: Use for audit, fact-check, check the claims, verify sources, denetle, iddiaları kontrol. Audits draft reports against the research ledger for unopened links, unsupported numbers, staleness and overclaim wording.
+description: Use for audit, fact-check, check the claims, verify sources, denetle, iddiaları kontrol. Audits draft reports against the research ledger for unopened links.
 license: Apache-2.0
 compatibility: claude-code, codex, zcode, cursor, opencode
 metadata:

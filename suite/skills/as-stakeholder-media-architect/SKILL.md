@@ -1,6 +1,6 @@
 ---
 name: as-stakeholder-media-architect
-description: Use for B2B2C matrix, COM-B barrier, retail media, media plan audit, çok paydaşlı, usta bayi, perakende medya, medya planı denetle; from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!
+description: Use for B2B2C matrix, COM-B barrier, retail media, media plan audit, çok paydaşlı, usta bayi, perakende medya, medya planı denetle; from the xmas gift from Turac & Alper to Serhat.
 license: Apache-2.0
 compatibility: claude-desktop, cowork, claude-code, codex, zcode, cursor, opencode
 metadata:

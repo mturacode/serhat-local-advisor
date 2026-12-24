@@ -1,0 +1,16 @@
+{
+  "$comment": "ORCHESTRATOR ONLY. Never pass this file, or numbers from it, to a critic. Offsets are added to the critic overall to estimate a real jury score.",
+  "craft": {
+    "offset": 1.1,
+    "basis": "2 Awwwards Sites of the Day, measured by juliobsz/skills on 2026-10-15 (mariavasilyeva.com jury 7.28 / critic 6.15; lpas.com jury 7.24 / critic 6.10). Winners only; the gap on weaker sites is unmeasured.",
+    "runs": [
+      { "site": "mariavasilyeva.com", "date": "2026-10-15", "jury": 7.28, "critic": 6.15 },
+      { "site": "lpas.com", "date": "2026-10-15", "jury": 7.24, "critic": 6.10 }
+    ]
+  },
+  "cx": {
+    "offset": null,
+    "basis": "Uncalibrated. No external jury exists for the CX rubric; calibrate against usability-test task success and panel ratings with references/calibration.md before quoting an estimate.",
+    "runs": []
+  }
+}

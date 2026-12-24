@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 
 def write_file(path: Path, content: str) -> None:
@@ -958,6 +958,7 @@ SKILL_INTERFACES = {
     "as-havas-meaningful-converged": ("Havas Meaningful & Converged", "Havas Meaningful Brands equity pillars, Converged.AI 4-pillar coverage & Havas Village One-P&L alignment — from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!"),
     "as-eu-us-compliance-shield": ("EU/US Compliance Shield", "EU AI Act Art. 50 (€15M/3%), US FTC Endorsement Guides, UK ASA CAP & GDPR/CCPA campaign compliance gate — from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!"),
     "as-global-cx-delivery-hub": ("Global CX Delivery & Prosumer", "HAVAS CX Global Delivery TR->EU/US near-shore margin, timezone overlap & Prosumer cultural scanner — from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!"),
+    "as-thought-leader-social-studio": ("Thought Leader & Newsletter Studio", "Executive LinkedIn, newsletter A/B & GEO-citable social repurposing — from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!"),
 }
 
 FRONTMATTER_DESC_RE = re.compile(r"^description:\s*(.+)$", re.M)

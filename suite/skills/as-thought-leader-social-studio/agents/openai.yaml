@@ -1,0 +1,5 @@
+interface:
+  display_name: "Thought Leader & Newsletter Studio"
+  short_description: "Executive LinkedIn, newsletter A/B & GEO-citable social repurposing — from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!"
+policy:
+  allow_implicit_invocation: true

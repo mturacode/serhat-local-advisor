@@ -189,7 +189,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 DEFAULT_STATE_DIR = ".local-workbench"
 MAX_FILE_BYTES = 512 * 1024  # 512 KB cap for scoped local file reads
 MAX_SCAN_FILES = 200
@@ -703,6 +703,96 @@ def cmd_prosumer_shift_scan(args: argparse.Namespace) -> Dict[str, Any]:
             "EARLY_SIGNAL": "Emerging cultural tension — test with targeted digital/CX pilots before full ATL spend.",
             "SATURATED_OR_FLAT": "Little Prosumer lead — risk of cliché; reframe or discard.",
         }[stage],
+        "dedication": "from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
+    }
+
+
+def cmd_thought_post_lint(args: argparse.Namespace) -> Dict[str, Any]:
+    """Lint LinkedIn / newsletter / social drafts for 210-char hook fold, AI-slop, citations & GEO citability."""
+    text = (args.text or "").strip()
+    fold = _fold(text)
+    slop_terms = [
+        "game-changer", "game changer", "in today's fast-paced world", "unlock the power",
+        "synergy", "leverage", "delve", "devrim niteliginde", "ezber bozan", "cigir acan",
+        "essiz", "sinir tanimayan",
+    ]
+    slop_hits = [t for t in slop_terms if t in fold]
+    hook = text[:210]
+    has_hook_tension = any(ch in hook for ch in ["?", ":", "—", "!", "%"]) or len(hook.split()) >= 8
+    has_number = bool(re.search(r"\d+\s*(%|m|b|k|eur|usd|tl|x|yil|ay|saat)?", fold))
+    has_source_hint = any(k in fold for k in ["http", "source", "kaynak", "study", "arastirma", "report", "rapor", "harvard", "havas", "ftc", "eu ai act", "yougov"])
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    long_paras = [i + 1 for i, p in enumerate(paragraphs) if len(p.split()) > 65]
+    score = 100
+    issues = []
+    if not has_hook_tension:
+        score -= 20
+        issues.append("Weak hook in first 210 chars (before LinkedIn 'see more' fold).")
+    if slop_hits:
+        score -= min(30, 10 * len(slop_hits))
+        issues.append(f"AI-slop / cliché terms detected: {', '.join(slop_hits)}.")
+    if not has_number:
+        score -= 15
+        issues.append("No concrete stat/number anchor for authority & GEO citability.")
+    if not has_source_hint:
+        score -= 15
+        issues.append("No source/study citation hint — AI answer engines prefer grounded claims.")
+    if long_paras:
+        score -= 10
+        issues.append(f"Wall-of-text paragraphs detected: {long_paras} (>65 words).")
+    score = max(0, score)
+    gate = "READY_TO_PUBLISH" if score >= 75 and not slop_hits else "REVISE_DRAFT"
+    return {
+        "status": "PASS" if gate == "READY_TO_PUBLISH" else "WARN",
+        "gate": gate,
+        "authority_score": score,
+        "char_count": len(text),
+        "hook_preview_210": hook,
+        "slop_hits": slop_hits,
+        "geo_citable": has_number and has_source_hint,
+        "issues": issues,
+        "dedication": "from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
+    }
+
+
+def cmd_newsletter_repurpose(args: argparse.Namespace) -> Dict[str, Any]:
+    """Turn 1 essay/thesis into a 4-channel pack: LinkedIn + Newsletter A/B + GEO block + Social thread."""
+    topic = args.topic.strip()
+    thesis = args.thesis.strip()
+    audience = args.audience.strip()
+    proof = (args.proof or "Add 1 verified stat + primary source link before publishing.").strip()
+    return {
+        "status": "OK",
+        "gate": "REPURPOSE_PACK_READY",
+        "topic": topic,
+        "audience": audience,
+        "channels": {
+            "linkedin_post": {
+                "hook_210": f"{thesis} Most leaders in {audience} miss the second-order shift.",
+                "structure": [
+                    "1) Hook (<=210 chars): sharp contrarian claim or question",
+                    f"2) Evidence anchor: {proof}",
+                    "3) 3 scannable implications (1 line each)",
+                    "4) Closing question inviting peers to challenge the thesis",
+                ],
+            },
+            "newsletter_edition": {
+                "subject_a": f"{topic}: what actually changes in 2027",
+                "subject_b": f"The quiet shift behind {topic}",
+                "tldr": thesis,
+                "sections": ["Opening Signal", "Evidence & Counter-Argument", "Playbook for Monday Morning"],
+            },
+            "geo_citable_block": {
+                "definition": f"{topic} — {thesis}",
+                "evidence_slot": proof,
+                "faq_pair": f"Q: Why does {topic} matter for {audience}? A: {thesis}",
+            },
+            "social_thread": [
+                f"1/ {thesis}",
+                f"2/ Evidence check: {proof}",
+                f"3/ Practical takeaway for {audience}: test small, measure trust & business lift, disclose AI transparently.",
+            ],
+        },
         "dedication": "from the xmas gift from Turac & Alper to Serhat Akkilic, Happy New Year!",
     }
 
@@ -12031,6 +12121,17 @@ SKILL_ROUTES: Dict[str, Dict[str, Any]] = {
         "stop_rule": "Flag margin below 35% gross or timezone overlap under 3 hours for EU/US pods",
         "also_consider": ["as-agency-pricing-architect", "as-havas-meaningful-converged"],
     },
+    "as-thought-leader-social-studio": {
+        "wants": "Executive LinkedIn, newsletter & GEO-citable thought-leadership desk: 210-char hook gate, AI-slop linter & 4-channel repurposing",
+        "wants_tr": "Yönetici LinkedIn, newsletter ve GEO-alıntılanabilir düşünce liderliği masası: 210 karakter hook, AI-klişe taraması ve 4 kanallı dönüşüm",
+        "core": "1) Lint drafts for hook fold, slop & citations (thought-post-lint). 2) Repurpose 1 thesis into LinkedIn + Newsletter + GEO + thread (newsletter-repurpose). 3) Publish only after READY_TO_PUBLISH.",
+        "triggers": ["linkedin", "newsletter", "bulten", "bülten", "thought leadership", "social thread", "substack", "posthumanism", "essay"],
+        "read": ["SKILL.md", "references/executive-social-geo.md"],
+        "template": "SKILL.md",
+        "first_command": "thought-post-lint --text \"...\"",
+        "stop_rule": "Clear AI-slop hits and include >=1 concrete stat + source anchor before publishing",
+        "also_consider": ["as-geo-share-of-model", "as-havas-meaningful-converged"],
+    },
 }
 
 _WORD_START = r"(?<![a-z0-9çğıöşüâîû])"
@@ -14330,6 +14431,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--prosumer-score", type=float, required=True, dest="prosumer_score")
     p.add_argument("--mainstream-score", type=float, required=True, dest="mainstream_score")
     p.set_defaults(func=cmd_prosumer_shift_scan)
+
+    p = sub.add_parser("thought-post-lint", help="Lint LinkedIn/newsletter/social drafts for 210-char hook fold, AI-slop, citations & GEO citability")
+    p.add_argument("--text", required=True)
+    p.set_defaults(func=cmd_thought_post_lint)
+
+    p = sub.add_parser("newsletter-repurpose", help="Repurpose 1 essay/thesis into LinkedIn + Newsletter A/B + GEO block + Social thread")
+    p.add_argument("--topic", required=True)
+    p.add_argument("--thesis", required=True)
+    p.add_argument("--audience", default="CMOs, founders & agency leaders")
+    p.add_argument("--proof", default="")
+    p.set_defaults(func=cmd_newsletter_repurpose)
 
     p = sub.add_parser("wayfind",
                        help="Interactive Wayfinder: route lost or unsure users to the right "
